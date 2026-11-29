@@ -389,11 +389,13 @@
     .ptable-el .sym{font-size:13px;font-weight:800;}
     .ptable-detail{margin-top:14px;padding:12px;background:var(--surface2);border-radius:10px;font-size:12.5px;color:var(--text);display:none;}
     .ptable-detail.on{display:block;}
-    /* Rough work pad — Exercise Book Steps + Docked Keypad + Graph Sketch */
-    .rw-subtabs{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;}
-    .rw-subtab{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:5px 10px;border-radius:999px;display:inline-block;}
+    /* Rough work pad — 4-Tab Workbook (Steps, Column, Sketch, Graph) */
+    .rw-subtabs{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-shrink:0;}
+    .rw-subtab-group{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;}
+    .rw-subtab-group::-webkit-scrollbar{display:none;}
+    .rw-subtab{font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;padding:5px 9px;border-radius:999px;display:inline-block;white-space:nowrap;flex-shrink:0;background:var(--surface2);border:1px solid transparent;}
     .rw-subtab.active{background:var(--accent);color:#fff;}
-    .rw-undo-redo{display:flex;gap:4px;}
+    .rw-undo-redo{display:flex;gap:4px;flex-shrink:0;}
     .rw-ur-btn{all:unset;width:26px;height:26px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2);cursor:pointer;}
     #roughStepsPane{display:flex;flex-direction:column;flex:1;min-height:0;}
     .rw-steps-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:2px;margin-bottom:8px;}
@@ -433,12 +435,50 @@
     .rw-kp-btn.del{background:var(--red-glow);color:var(--red);border-color:rgba(220,38,38,.2);}
     .rw-kp-btn.next{background:var(--green);color:#fff;border-color:var(--green);font-size:11.5px;}
     .rw-kp-btn.next.wide{grid-column:span 2;}
+    /* Column Vertical Arithmetic Mode */
+    #roughColumnPane{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .rw-col-toolbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;flex-shrink:0;}
+    .rw-col-op-btn{all:unset;padding:5px 9px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);font-size:11.5px;font-weight:700;color:var(--text);cursor:pointer;}
+    .rw-col-op-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .rw-col-act-btn{all:unset;padding:5px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border2);font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;}
+    .rw-col-act-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .rw-col-scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 4px;margin-bottom:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;}
+    .tool-panel.rough-docked .rw-col-scroll{max-height:260px;}
+    .rw-col-grid{display:inline-flex;flex-direction:column;gap:4px;}
+    .rw-col-row{display:flex;align-items:center;gap:4px;}
+    .rw-col-op-cell{width:22px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:var(--accent2);font-family:var(--mono);flex-shrink:0;}
+    .rw-col-box{width:34px;height:34px;text-align:center;border:1.5px solid var(--border2);border-radius:7px;background:var(--surface);color:var(--text);font-family:var(--mono);font-size:17px;font-weight:700;outline:none;padding:0;caret-color:var(--accent);}
+    .rw-col-box:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow);}
+    .rw-col-box.carry{height:24px;font-size:12px;border-style:dashed;color:var(--accent);background:rgba(255,255,255,.7);}
+    .rw-col-line{height:2px;background:var(--text);margin:2px 0 2px 26px;border-radius:2px;}
+    .rw-col-div-line{height:2px;background:var(--text);margin:2px 0;}
+    .rw-col-bus-bar{border-top:2px solid var(--text);border-left:2px solid var(--text);border-top-left-radius:10px;padding:4px 0 0 6px;display:flex;gap:4px;}
+    .rw-col-numpad{flex-shrink:0;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:7px;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;}
+    .rw-col-numpad button{all:unset;display:flex;align-items:center;justify-content:center;height:32px;border-radius:8px;background:var(--surface);border:1px solid var(--border2);font-weight:700;font-size:13.5px;color:var(--text);cursor:pointer;user-select:none;}
+    .rw-col-numpad button:active{background:var(--surface3);transform:scale(.97);}
+    .rw-col-numpad button.del{background:var(--red-glow);color:var(--red);border-color:rgba(220,38,38,.2);}
+    .rw-col-numpad button.clr{background:var(--yellow-glow);color:var(--text);border-color:rgba(217,155,45,.3);font-size:11px;}
     /* Graph-paper Sketch Mode */
     #roughSketchPane{display:flex;flex-direction:column;flex:1;min-height:0;}
     .rough-toolbar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;flex-shrink:0;}
     .rough-toolbar button{all:unset;padding:6px 11px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);font-size:12px;font-weight:600;cursor:pointer;color:var(--text);}
     .rough-toolbar button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
     #roughCanvas{width:100%;flex:1;min-height:240px;height:300px;background-color:#FFFFFF;background-image:linear-gradient(to right,rgba(36,89,166,.10) 1px,transparent 1px),linear-gradient(to bottom,rgba(36,89,166,.10) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--border2);border-radius:10px;touch-action:none;cursor:crosshair;}
+    /* Graph Coordinate Plane Mode */
+    #roughGraphPane{display:flex;flex-direction:column;flex:1;min-height:0;gap:7px;}
+    .rw-graph-controls{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+    .rw-graph-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+    .rw-g-btn{all:unset;padding:4px 8px;border-radius:7px;background:var(--surface2);border:1px solid var(--border2);font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;white-space:nowrap;}
+    .rw-g-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .rw-g-select{padding:4px 6px;border-radius:7px;background:var(--surface2);border:1px solid var(--border2);font-size:11px;font-weight:700;color:var(--text);font-family:var(--font);outline:none;}
+    .rw-g-label-inp{flex:1;min-width:95px;padding:4px 8px;border-radius:7px;background:var(--surface);border:1px solid var(--border2);font-size:11.5px;color:var(--text);font-family:var(--font);outline:none;}
+    .rw-g-label-inp:focus{border-color:var(--accent);}
+    #roughGraphCanvas{width:100%;flex:1;min-height:220px;height:260px;background:#FFFFFF;border:1px solid var(--border2);border-radius:10px;touch-action:none;cursor:crosshair;}
+    .rw-graph-plotbar{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .rw-g-num{width:64px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1.5px solid var(--border2);font-size:12.5px;font-family:var(--mono);color:var(--text);outline:none;}
+    .rw-g-num:focus{border-color:var(--accent);}
+    .rw-g-plotbtn{all:unset;padding:6px 12px;border-radius:8px;background:var(--green);color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+    .rw-g-hint{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     /* Formula sheet */
     #formulaFrame{width:100%;height:100%;min-height:420px;border:none;border-radius:10px;background:#fff;}
     #micWarnToast.on{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
@@ -3211,8 +3251,12 @@ function roughToggleExpand(){
 function _toolContentHtml(id){
   if(id==='calc'||id==='sci') return _calcHtml(id);
   if(id==='rough') return '<div class="rw-subtabs">'
-      +'<span><span class="rw-subtab'+(_roughSubTab==='steps'?' active':'')+'" onclick="roughSetSubTab(\'steps\')">📝 Steps</span>'
-      +'<span class="rw-subtab'+(_roughSubTab==='sketch'?' active':'')+'" onclick="roughSetSubTab(\'sketch\')">✏️ Sketch</span></span>'
+      +'<div class="rw-subtab-group">'
+        +'<span class="rw-subtab'+(_roughSubTab==='steps'?' active':'')+'" data-tab="steps" onclick="roughSetSubTab(\'steps\')">📝 Steps</span>'
+        +'<span class="rw-subtab'+(_roughSubTab==='column'?' active':'')+'" data-tab="column" onclick="roughSetSubTab(\'column\')">🔢 Column</span>'
+        +'<span class="rw-subtab'+(_roughSubTab==='sketch'?' active':'')+'" data-tab="sketch" onclick="roughSetSubTab(\'sketch\')">✏️ Sketch</span>'
+        +'<span class="rw-subtab'+(_roughSubTab==='graph'?' active':'')+'" data-tab="graph" onclick="roughSetSubTab(\'graph\')">📈 Graph</span>'
+      +'</div>'
       +'<span class="rw-undo-redo"><button type="button" class="rw-ur-btn" onmousedown="event.preventDefault()" onclick="roughUndo()" title="Undo">↺</button><button type="button" class="rw-ur-btn" onmousedown="event.preventDefault()" onclick="roughRedo()" title="Redo">↻</button></span>'
     +'</div>'
     +'<div id="roughStepsPane" style="display:'+(_roughSubTab==='steps'?'flex':'none')+'">'
@@ -3222,6 +3266,11 @@ function _toolContentHtml(id){
       +'</div>'
       +'<div class="rw-keypad-dock" id="roughKeypadDock">'+_roughKeypadHtml()+'</div>'
     +'</div>'
+    +'<div id="roughColumnPane" style="display:'+(_roughSubTab==='column'?'flex':'none')+'">'
+      +'<div class="rw-col-toolbar" id="roughColToolbar"></div>'
+      +'<div class="rw-col-scroll"><div id="roughColGrid"></div></div>'
+      +'<div class="rw-col-numpad" id="roughColNumpad">'+_roughColNumpadHtml()+'</div>'
+    +'</div>'
     +'<div id="roughSketchPane" style="display:'+(_roughSubTab==='sketch'?'flex':'none')+'">'
       +'<div class="rough-toolbar">'
       +'<button type="button" id="roughPenBtn" class="'+(_rough.mode==='pen'?'active':'')+'" onclick="roughSetMode(\'pen\')">✏️ Pen</button>'
@@ -3229,6 +3278,34 @@ function _toolContentHtml(id){
       +'<button type="button" onclick="roughSketchUndo()">↺ Undo</button>'
       +'<button type="button" onclick="roughClear()">🗑 Clear</button>'
       +'</div><canvas id="roughCanvas"></canvas>'
+    +'</div>'
+    +'<div id="roughGraphPane" style="display:'+(_roughSubTab==='graph'?'flex':'none')+'">'
+      +'<div class="rw-graph-controls">'
+        +'<div class="rw-graph-row">'
+          +'<button type="button" class="rw-g-btn" id="rgQuad4Btn" onclick="roughGraphSetQuad(\'4q\')">4-Quad</button>'
+          +'<button type="button" class="rw-g-btn" id="rgQuad1Btn" onclick="roughGraphSetQuad(\'1q\')">1st-Quad</button>'
+          +'<select class="rw-g-select" id="rgStepSelect" onchange="roughGraphSetStep(this.value)" title="Grid step">'
+            +'<option value="1">Step 1</option>'
+            +'<option value="2">Step 2</option>'
+            +'<option value="5">Step 5</option>'
+            +'<option value="10">Step 10</option>'
+          +'</select>'
+          +'<button type="button" class="rw-g-btn" id="rgConnectBtn" onclick="roughGraphToggleConnect()">Connect</button>'
+          +'<button type="button" class="rw-g-btn" onclick="roughGraphUndo()">↩ Undo</button>'
+          +'<button type="button" class="rw-g-btn" onclick="roughGraphClear()">🗑 Clear</button>'
+        +'</div>'
+        +'<div class="rw-graph-row">'
+          +'<input type="text" class="rw-g-label-inp" id="rgXLabel" placeholder="X label (e.g. Time (s))" oninput="roughGraphSetLabel(\'x\',this.value)">'
+          +'<input type="text" class="rw-g-label-inp" id="rgYLabel" placeholder="Y label (e.g. Distance (m))" oninput="roughGraphSetLabel(\'y\',this.value)">'
+        +'</div>'
+      +'</div>'
+      +'<canvas id="roughGraphCanvas"></canvas>'
+      +'<div class="rw-graph-plotbar">'
+        +'<input type="number" step="any" class="rw-g-num" id="rgXInput" placeholder="x">'
+        +'<input type="number" step="any" class="rw-g-num" id="rgYInput" placeholder="y">'
+        +'<button type="button" class="rw-g-plotbtn" onclick="roughGraphPlotInput()">+ Plot</button>'
+        +'<span class="rw-g-hint">or tap grid</span>'
+      +'</div>'
     +'</div>';
   if(id==='periodic') return '<div class="ptable-grid" id="ptableGrid"></div><div class="ptable-detail" id="ptableDetail"></div>';
   if(id==='formula') return (quizMeta&&quizMeta.formulaSheetUrl)
@@ -3318,9 +3395,7 @@ function calcPress(k){
   _calcRender();
 }
 
-// ── Rough-work pad — two sub-tabs: Steps (clean exercise-book rows with
-// MathLive <math-field> + built-in docked keypad) and Sketch (graph-paper
-// canvas with stroke-based undo and destination-out eraser).
+// ── Rough-work pad — four sub-tabs: Steps, Column, Sketch, Graph.
 var _roughSubTab='steps';
 var _roughKeypadTab='basic';
 var _roughSteps=[]; var _roughStepSeq=0; var _roughActiveField=null;
@@ -3329,13 +3404,25 @@ var RW_REASONS=['Subtracted from both sides','Added to both sides','Divided both
 var _roughDataByQ={}; var _roughCurrentQId=null;
 var _rough={mode:'pen',drawing:false,snapshot:null,strokes:[],currentStroke:null,ctx:null,canvas:null};
 
+function _roughDefaultCol(){
+  return {op:'add',cols:5,mulExtraRows:0,divRows:3,gridValues:{}};
+}
+function _roughDefaultGraph(){
+  return {quadrantMode:'4q',step:1,xLabel:'',yLabel:'',points:[],connect:false};
+}
+var _roughCol=_roughDefaultCol();
+var _roughColActiveKey=null;
+var _roughGraph=_roughDefaultGraph();
+
 function _roughSaveCurrentQ(){
   if(_roughCurrentQId==null) return;
   _roughDataByQ[_roughCurrentQId]={
     steps:_roughSteps,
     stepSeq:_roughStepSeq,
     sketchSnapshot:_rough.snapshot,
-    sketchStrokes:_rough.strokes?_rough.strokes.slice():[]
+    sketchStrokes:_rough.strokes?_rough.strokes.slice():[],
+    col:{op:_roughCol.op,cols:_roughCol.cols,mulExtraRows:_roughCol.mulExtraRows||0,divRows:_roughCol.divRows||3,gridValues:Object.assign({},_roughCol.gridValues||{})},
+    graph:{quadrantMode:_roughGraph.quadrantMode,step:_roughGraph.step,xLabel:_roughGraph.xLabel,yLabel:_roughGraph.yLabel,points:(_roughGraph.points||[]).map(function(p){return {x:p.x,y:p.y};}),connect:!!_roughGraph.connect}
   };
 }
 function _roughSwapForQuestion(qId){
@@ -3346,6 +3433,9 @@ function _roughSwapForQuestion(qId){
   _roughStepSeq=saved?(saved.stepSeq||0):0;
   _rough.snapshot=saved?saved.sketchSnapshot:null;
   _rough.strokes=saved&&saved.sketchStrokes?saved.sketchStrokes.slice():[];
+  _roughCol=(saved&&saved.col)?{op:saved.col.op||'add',cols:saved.col.cols||5,mulExtraRows:saved.col.mulExtraRows||0,divRows:saved.col.divRows||3,gridValues:Object.assign({},saved.col.gridValues||{})}:_roughDefaultCol();
+  _roughColActiveKey=null;
+  _roughGraph=(saved&&saved.graph)?{quadrantMode:saved.graph.quadrantMode||'4q',step:saved.graph.step||1,xLabel:saved.graph.xLabel||'',yLabel:saved.graph.yLabel||'',points:(saved.graph.points||[]).map(function(p){return {x:p.x,y:p.y};}),connect:!!saved.graph.connect}:_roughDefaultGraph();
   _roughCurrentQId=qId;
   _roughActiveField=null;
   if(_activeToolId==='rough'){
@@ -3355,15 +3445,19 @@ function _roughSwapForQuestion(qId){
 }
 function _roughPaneInit(){
   if(_roughSubTab==='sketch') _roughInit();
+  else if(_roughSubTab==='column') _roughColInit();
+  else if(_roughSubTab==='graph') _roughGraphInit();
   else _roughRenderSteps();
 }
 function roughSetSubTab(tab){
   _roughSubTab=tab;
-  var sp=document.getElementById('roughStepsPane'), kp=document.getElementById('roughSketchPane');
-  if(sp) sp.style.display=tab==='steps'?'flex':'none';
-  if(kp) kp.style.display=tab==='sketch'?'flex':'none';
+  var panes={steps:'roughStepsPane',column:'roughColumnPane',sketch:'roughSketchPane',graph:'roughGraphPane'};
+  Object.keys(panes).forEach(function(k){
+    var el=document.getElementById(panes[k]);
+    if(el) el.style.display=(k===tab)?'flex':'none';
+  });
   document.querySelectorAll('.rw-subtab').forEach(function(el){
-    el.classList.toggle('active', el.textContent.indexOf(tab==='steps'?'Steps':'Sketch')!==-1);
+    el.classList.toggle('active', el.getAttribute('data-tab')===tab);
   });
   _roughPaneInit();
 }
@@ -3607,6 +3701,381 @@ function roughClear(){
   _rough.snapshot=null; _rough.strokes=[]; _rough.currentStroke=null;
 }
 
+// ── Column Vertical Arithmetic Workbook ──────────────────────────────
+function _roughColNumpadHtml(){
+  var keys=['1','2','3','4','5','⌫','6','7','8','9','0','Clear'];
+  return keys.map(function(k){
+    var cls=k==='⌫'?'del':(k==='Clear'?'clr':'');
+    var act=k==='⌫'?'roughColPadBackspace()':(k==='Clear'?'roughColClear()':'roughColPadDigit(\''+k+'\')');
+    return '<button type="button" class="'+cls+'" onmousedown="event.preventDefault()" onclick="'+act+'">'+k+'</button>';
+  }).join('');
+}
+function _roughColInit(){
+  _roughColRenderToolbar();
+  _roughColRenderGrid();
+}
+function _roughColRenderToolbar(){
+  var tb=document.getElementById('roughColToolbar'); if(!tb) return;
+  var ops=[
+    {id:'add',lbl:'+ Add'},
+    {id:'sub',lbl:'− Subtract'},
+    {id:'mul',lbl:'× Multiply'},
+    {id:'div',lbl:'÷ Divide'}
+  ];
+  var html=ops.map(function(o){
+    return '<button type="button" class="rw-col-op-btn'+(_roughCol.op===o.id?' active':'')+'" onclick="roughColSetOp(\''+o.id+'\')">'+o.lbl+'</button>';
+  }).join('');
+  if(_roughCol.op!=='div'&&_roughCol.cols<7){
+    html+='<button type="button" class="rw-col-act-btn" onclick="roughColAddCol()">+ Col</button>';
+  }
+  if(_roughCol.op==='mul'||_roughCol.op==='div'){
+    html+='<button type="button" class="rw-col-act-btn" onclick="roughColAddRow()">+ Row</button>';
+  }
+  html+='<button type="button" class="rw-col-act-btn" onclick="roughColClear()">🗑 Clear</button>';
+  tb.innerHTML=html;
+}
+function _roughColBoxHtml(key,r,c,extraCls){
+  var val=(_roughCol.gridValues&&_roughCol.gridValues[key])||'';
+  var touchAttr=_isTouchDevice?' inputmode="none"':'';
+  return '<input type="text" maxlength="1" class="rw-col-box'+(extraCls?' '+extraCls:'')+'" '
+    +'data-key="'+key+'" data-r="'+r+'" data-c="'+c+'" value="'+esc(val)+'"'+touchAttr+' '
+    +'onfocus="_roughColActiveKey=\''+key+'\'" '
+    +'oninput="roughColInput(this)" onkeydown="roughColKeyDown(event,this)">';
+}
+function _roughColRenderGrid(){
+  var host=document.getElementById('roughColGrid'); if(!host) return;
+  var op=_roughCol.op||'add';
+  var cols=_roughCol.cols||5;
+  var html='<div class="rw-col-grid">';
+  if(op==='div'){
+    var divC=3, numC=5;
+    // Row 0: Quotient above vinculum
+    html+='<div class="rw-col-row">';
+    for(var s=0;s<divC;s++) html+='<div style="width:34px"></div>';
+    html+='<div style="width:8px"></div>';
+    for(var q=0;q<numC;q++) html+=_roughColBoxHtml('dq_'+q,0,divC+q,'');
+    html+='</div>';
+    // Row 1: Divisor + bus-stop bracket + Dividend
+    html+='<div class="rw-col-row">';
+    for(var d=0;d<divC;d++) html+=_roughColBoxHtml('dv_'+d,1,d,'');
+    html+='<div class="rw-col-bus-bar">';
+    for(var n=0;n<numC;n++) html+=_roughColBoxHtml('dn_'+n,1,divC+n,'');
+    html+='</div></div>';
+    // Working rows: pairs of subtraction & remainder
+    var pairs=_roughCol.divRows||3;
+    for(var p=0;p<pairs;p++){
+      var rSub=2+(p*2), rRem=rSub+1;
+      html+='<div class="rw-col-row">';
+      for(var sp=0;sp<divC-1;sp++) html+='<div style="width:34px"></div>';
+      html+='<div class="rw-col-op-cell" style="width:34px">−</div><div style="width:8px"></div>';
+      for(var sc=0;sc<numC;sc++) html+=_roughColBoxHtml('ds_'+p+'_'+sc,rSub,divC+sc,'');
+      html+='</div>';
+      html+='<div class="rw-col-div-line" style="margin-left:'+(divC*38+8)+'px"></div>';
+      html+='<div class="rw-col-row">';
+      for(var sp2=0;sp2<divC;sp2++) html+='<div style="width:34px"></div>';
+      html+='<div style="width:8px"></div>';
+      for(var rc=0;rc<numC;rc++) html+=_roughColBoxHtml('dr_'+p+'_'+rc,rRem,divC+rc,'');
+      html+='</div>';
+    }
+  } else {
+    var opSym=(op==='add'?'+':(op==='sub'?'−':'×'));
+    // Row 0: Carry / Borrow dashed row
+    html+='<div class="rw-col-row"><div class="rw-col-op-cell"></div>';
+    for(var c0=0;c0<cols;c0++) html+=_roughColBoxHtml('c_'+c0,0,c0,'carry');
+    html+='</div>';
+    // Row 1: Top operand
+    html+='<div class="rw-col-row"><div class="rw-col-op-cell"></div>';
+    for(var c1=0;c1<cols;c1++) html+=_roughColBoxHtml('a_'+c1,1,c1,'');
+    html+='</div>';
+    // Row 2: Bottom operand with operator on left
+    html+='<div class="rw-col-row"><div class="rw-col-op-cell">'+opSym+'</div>';
+    for(var c2=0;c2<cols;c2++) html+=_roughColBoxHtml('b_'+c2,2,c2,'');
+    html+='</div>';
+    html+='<div class="rw-col-line"></div>';
+    if(op==='mul'){
+      var pRows=2+(_roughCol.mulExtraRows||0);
+      for(var pr=0;pr<pRows;pr++){
+        html+='<div class="rw-col-row"><div class="rw-col-op-cell">'+(pr===pRows-1?'+':'')+'</div>';
+        for(var pc=0;pc<cols;pc++) html+=_roughColBoxHtml('mp_'+pr+'_'+pc,3+pr,pc,'');
+        html+='</div>';
+      }
+      html+='<div class="rw-col-line"></div>';
+      html+='<div class="rw-col-row"><div class="rw-col-op-cell"></div>';
+      for(var tc=0;tc<cols;tc++) html+=_roughColBoxHtml('ans_'+tc,3+pRows,tc,'');
+      html+='</div>';
+    } else {
+      html+='<div class="rw-col-row"><div class="rw-col-op-cell"></div>';
+      for(var ac=0;ac<cols;ac++) html+=_roughColBoxHtml('ans_'+ac,3,ac,'');
+      html+='</div>';
+    }
+  }
+  html+='</div>';
+  host.innerHTML=html;
+  if(!_roughColActiveKey || !host.querySelector('[data-key="'+_roughColActiveKey+'"]')){
+    var first=host.querySelector('.rw-col-box');
+    if(first) _roughColActiveKey=first.getAttribute('data-key');
+  }
+}
+function roughColSetOp(op){
+  _roughCol.op=op;
+  _roughColInit();
+  persistProgress();
+}
+function roughColAddCol(){
+  if(_roughCol.cols<7){ _roughCol.cols++; _roughColInit(); persistProgress(); }
+}
+function roughColAddRow(){
+  if(_roughCol.op==='mul') _roughCol.mulExtraRows=Math.min(2,(_roughCol.mulExtraRows||0)+1);
+  else if(_roughCol.op==='div') _roughCol.divRows=Math.min(6,(_roughCol.divRows||3)+1);
+  _roughColInit();
+  persistProgress();
+}
+function roughColClear(){
+  _roughCol.gridValues={};
+  _roughColRenderGrid();
+  persistProgress();
+}
+function roughColInput(el){
+  var v=(el.value||'').replace(/\s+/g,'');
+  var ch=v?v.slice(-1):'';
+  el.value=ch;
+  var key=el.getAttribute('data-key');
+  if(!_roughCol.gridValues) _roughCol.gridValues={};
+  if(ch) _roughCol.gridValues[key]=ch;
+  else delete _roughCol.gridValues[key];
+  persistProgress();
+}
+function _roughColMove(r,c,dr,dc){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('#roughColGrid .rw-col-box'));
+  var best=null, bestScore=1e9;
+  boxes.forEach(function(b){
+    var br=parseInt(b.getAttribute('data-r'),10), bc=parseInt(b.getAttribute('data-c'),10);
+    if(dr===0&&br!==r) return;
+    if(dc<0&&bc>=c) return;
+    if(dc>0&&bc<=c) return;
+    if(dr<0&&br>=r) return;
+    if(dr>0&&br<=r) return;
+    var dist=Math.abs(br-r)*10+Math.abs(bc-c);
+    if(dist<bestScore){ bestScore=dist; best=b; }
+  });
+  if(best){ best.focus(); _roughColActiveKey=best.getAttribute('data-key'); }
+}
+function roughColKeyDown(e,el){
+  var r=parseInt(el.getAttribute('data-r'),10), c=parseInt(el.getAttribute('data-c'),10);
+  if(e.key==='ArrowLeft'){ e.preventDefault(); _roughColMove(r,c,0,-1); return; }
+  if(e.key==='ArrowRight'){ e.preventDefault(); _roughColMove(r,c,0,1); return; }
+  if(e.key==='ArrowUp'){ e.preventDefault(); _roughColMove(r,c,-1,0); return; }
+  if(e.key==='ArrowDown'){ e.preventDefault(); _roughColMove(r,c,1,0); return; }
+  if(e.key==='Backspace'&&!el.value){
+    e.preventDefault();
+    _roughColMove(r,c,0,-1);
+  }
+}
+function _roughColFocusActive(){
+  if(!_roughColActiveKey) return null;
+  var el=document.querySelector('#roughColGrid .rw-col-box[data-key="'+_roughColActiveKey+'"]');
+  if(!el){ el=document.querySelector('#roughColGrid .rw-col-box'); if(el) _roughColActiveKey=el.getAttribute('data-key'); }
+  return el;
+}
+function roughColPadDigit(d){
+  var el=_roughColFocusActive(); if(!el) return;
+  el.value=d;
+  _roughCol.gridValues[el.getAttribute('data-key')]=d;
+  if(el.focus) el.focus();
+  persistProgress();
+}
+function roughColPadBackspace(){
+  var el=_roughColFocusActive(); if(!el) return;
+  var key=el.getAttribute('data-key');
+  if(el.value){
+    el.value='';
+    delete _roughCol.gridValues[key];
+    persistProgress();
+  } else {
+    var r=parseInt(el.getAttribute('data-r'),10), c=parseInt(el.getAttribute('data-c'),10);
+    _roughColMove(r,c,0,-1);
+    var prev=_roughColFocusActive();
+    if(prev&&prev!==el){ prev.value=''; delete _roughCol.gridValues[prev.getAttribute('data-key')]; persistProgress(); }
+  }
+}
+
+// ── Interactive X/Y Coordinate Plane (Graph Mode) ───────────────────
+function _roughGraphInit(){
+  var q4=document.getElementById('rgQuad4Btn'), q1=document.getElementById('rgQuad1Btn');
+  if(q4) q4.classList.toggle('active', _roughGraph.quadrantMode==='4q');
+  if(q1) q1.classList.toggle('active', _roughGraph.quadrantMode==='1q');
+  var sel=document.getElementById('rgStepSelect');
+  if(sel) sel.value=String(_roughGraph.step||1);
+  var cb=document.getElementById('rgConnectBtn');
+  if(cb) cb.classList.toggle('active', !!_roughGraph.connect);
+  var xl=document.getElementById('rgXLabel'), yl=document.getElementById('rgYLabel');
+  if(xl) xl.value=_roughGraph.xLabel||'';
+  if(yl) yl.value=_roughGraph.yLabel||'';
+  var cv=document.getElementById('roughGraphCanvas');
+  if(cv){
+    cv.onclick=function(e){
+      var geom=_roughGraphGeom(cv); if(!geom) return;
+      var rect=cv.getBoundingClientRect();
+      var px=e.clientX-rect.left, py=e.clientY-rect.top;
+      var rawX=(px-geom.ox)/geom.scaleX;
+      var rawY=(geom.oy-py)/geom.scaleY;
+      var snap=(_roughGraph.step||1)/2;
+      var sx=Math.round(rawX/snap)*snap;
+      var sy=Math.round(rawY/snap)*snap;
+      sx=Math.round(sx*100)/100; sy=Math.round(sy*100)/100;
+      if(sx<geom.minX||sx>geom.maxX||sy<geom.minY||sy>geom.maxY) return;
+      _roughGraph.points.push({x:sx,y:sy});
+      _roughGraphDraw();
+      persistProgress();
+    };
+  }
+  _roughGraphDraw();
+}
+function _roughGraphGeom(cv){
+  var rect=cv.getBoundingClientRect();
+  var w=rect.width||340, h=rect.height||260;
+  var padL=36, padR=20, padT=20, padB=32;
+  var plotW=Math.max(80,w-padL-padR), plotH=Math.max(80,h-padT-padB);
+  var step=_roughGraph.step||1;
+  var is1q=(_roughGraph.quadrantMode==='1q');
+  var minX=is1q?0:(-5*step), maxX=is1q?(8*step):(5*step);
+  var minY=is1q?0:(-5*step), maxY=is1q?(8*step):(5*step);
+  var scaleX=plotW/(maxX-minX), scaleY=plotH/(maxY-minY);
+  var ox=padL+(-minX)*scaleX, oy=padT+(maxY)*scaleY;
+  return {w:w,h:h,padL:padL,padR:padR,padT:padT,padB:padB,plotW:plotW,plotH:plotH,minX:minX,maxX:maxX,minY:minY,maxY:maxY,scaleX:scaleX,scaleY:scaleY,ox:ox,oy:oy,step:step};
+}
+function _roughGraphDraw(){
+  var cv=document.getElementById('roughGraphCanvas'); if(!cv) return;
+  var dpr=window.devicePixelRatio||1;
+  var geom=_roughGraphGeom(cv);
+  cv.width=Math.round(geom.w*dpr); cv.height=Math.round(geom.h*dpr);
+  var ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,geom.w,geom.h);
+  // Grid lines
+  ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(36,89,166,0.12)';
+  for(var gx=geom.minX;gx<=geom.maxX;gx+=geom.step){
+    var x=geom.ox+gx*geom.scaleX;
+    ctx.beginPath(); ctx.moveTo(x,geom.padT); ctx.lineTo(x,geom.padT+geom.plotH); ctx.stroke();
+  }
+  for(var gy=geom.minY;gy<=geom.maxY;gy+=geom.step){
+    var y=geom.oy-gy*geom.scaleY;
+    ctx.beginPath(); ctx.moveTo(geom.padL,y); ctx.lineTo(geom.padL+geom.plotW,y); ctx.stroke();
+  }
+  // Axes
+  ctx.strokeStyle='#17365D'; ctx.lineWidth=1.8;
+  var yAxisY=Math.min(geom.padT+geom.plotH, Math.max(geom.padT, geom.oy));
+  var xAxisX=Math.min(geom.padL+geom.plotW, Math.max(geom.padL, geom.ox));
+  ctx.beginPath(); ctx.moveTo(geom.padL,yAxisY); ctx.lineTo(geom.padL+geom.plotW,yAxisY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xAxisX,geom.padT); ctx.lineTo(xAxisX,geom.padT+geom.plotH); ctx.stroke();
+  // Arrowheads
+  ctx.fillStyle='#17365D';
+  ctx.beginPath(); ctx.moveTo(geom.padL+geom.plotW+2,yAxisY); ctx.lineTo(geom.padL+geom.plotW-6,yAxisY-4); ctx.lineTo(geom.padL+geom.plotW-6,yAxisY+4); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(xAxisX,geom.padT-2); ctx.lineTo(xAxisX-4,geom.padT+6); ctx.lineTo(xAxisX+4,geom.padT+6); ctx.closePath(); ctx.fill();
+  // Tick numbers
+  ctx.font='600 10px Inter,sans-serif'; ctx.fillStyle='#55606E';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  for(var tx=geom.minX;tx<=geom.maxX;tx+=geom.step){
+    if(tx===0&&_roughGraph.quadrantMode==='4q') continue;
+    var px=geom.ox+tx*geom.scaleX;
+    ctx.fillText(String(tx), px, yAxisY+4);
+  }
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(var ty=geom.minY;ty<=geom.maxY;ty+=geom.step){
+    if(ty===0) continue;
+    var py=geom.oy-ty*geom.scaleY;
+    ctx.fillText(String(ty), xAxisX-5, py);
+  }
+  if(_roughGraph.quadrantMode==='4q'){
+    ctx.textAlign='right'; ctx.textBaseline='top';
+    ctx.fillText('0', xAxisX-4, yAxisY+4);
+  }
+  // Axis custom labels
+  ctx.font='700 11px Inter,sans-serif'; ctx.fillStyle='#17365D';
+  if(_roughGraph.xLabel&&_roughGraph.xLabel.trim()){
+    ctx.textAlign='right'; ctx.textBaseline='bottom';
+    ctx.fillText(_roughGraph.xLabel.trim(), geom.padL+geom.plotW, geom.h-4);
+  }
+  if(_roughGraph.yLabel&&_roughGraph.yLabel.trim()){
+    ctx.save();
+    ctx.translate(11, geom.padT+6);
+    ctx.rotate(-Math.PI/2);
+    ctx.textAlign='right'; ctx.textBaseline='top';
+    ctx.fillText(_roughGraph.yLabel.trim(), 0, 0);
+    ctx.restore();
+  }
+  // Connect lines
+  var pts=_roughGraph.points||[];
+  if(_roughGraph.connect&&pts.length>1){
+    ctx.strokeStyle='#2459A6'; ctx.lineWidth=2;
+    ctx.beginPath();
+    pts.forEach(function(p,idx){
+      var cx=geom.ox+p.x*geom.scaleX, cy=geom.oy-p.y*geom.scaleY;
+      if(idx===0) ctx.moveTo(cx,cy); else ctx.lineTo(cx,cy);
+    });
+    ctx.stroke();
+  }
+  // Plotted points & labels
+  ctx.font='700 10.5px "JetBrains Mono",monospace';
+  pts.forEach(function(p){
+    var cx=geom.ox+p.x*geom.scaleX, cy=geom.oy-p.y*geom.scaleY;
+    ctx.fillStyle='#DC2626';
+    ctx.beginPath(); ctx.arc(cx,cy,4.5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#FFFFFF'; ctx.lineWidth=1.5; ctx.stroke();
+    var lbl='('+p.x+', '+p.y+')';
+    var lx=(cx>geom.w-75)?cx-8:cx+8;
+    ctx.textAlign=(cx>geom.w-75)?'right':'left';
+    ctx.textBaseline=(cy<geom.padT+16)?'top':'bottom';
+    ctx.fillStyle='#17365D';
+    ctx.fillText(lbl, lx, (cy<geom.padT+16)?cy+6:cy-6);
+  });
+}
+function roughGraphSetQuad(q){
+  _roughGraph.quadrantMode=q;
+  _roughGraphInit();
+  persistProgress();
+}
+function roughGraphSetStep(val){
+  _roughGraph.step=parseInt(val,10)||1;
+  _roughGraphDraw();
+  persistProgress();
+}
+function roughGraphSetLabel(axis,val){
+  if(axis==='x') _roughGraph.xLabel=val;
+  else _roughGraph.yLabel=val;
+  _roughGraphDraw();
+  persistProgress();
+}
+function roughGraphToggleConnect(){
+  _roughGraph.connect=!_roughGraph.connect;
+  var cb=document.getElementById('rgConnectBtn');
+  if(cb) cb.classList.toggle('active', !!_roughGraph.connect);
+  _roughGraphDraw();
+  persistProgress();
+}
+function roughGraphPlotInput(){
+  var xi=document.getElementById('rgXInput'), yi=document.getElementById('rgYInput');
+  if(!xi||!yi) return;
+  var x=parseFloat(xi.value), y=parseFloat(yi.value);
+  if(isNaN(x)||isNaN(y)) return;
+  _roughGraph.points.push({x:x,y:y});
+  xi.value=''; yi.value='';
+  _roughGraphDraw();
+  persistProgress();
+}
+function roughGraphUndo(){
+  if(!_roughGraph.points||!_roughGraph.points.length) return;
+  _roughGraph.points.pop();
+  _roughGraphDraw();
+  persistProgress();
+}
+function roughGraphClear(){
+  _roughGraph.points=[];
+  _roughGraphDraw();
+  persistProgress();
+}
+
 // ── Periodic table — a curated set of the elements actually covered by a
 // typical secondary-school chemistry curriculum, not all 118: better a
 // smaller table that's confidently accurate than a complete one risking
@@ -3680,12 +4149,16 @@ function _roughExportStepsByQ(){
   _roughSaveCurrentQ();
   var out={};
   Object.keys(_roughDataByQ).forEach(function(qId){
-    var d=_roughDataByQ[qId]; if(!d||!d.steps||!d.steps.length) return;
-    var hasContent=d.steps.some(function(s){ return (s.latex&&s.latex.trim())||(s.reason&&s.reason.trim()); });
-    if(!hasContent) return;
+    var d=_roughDataByQ[qId]; if(!d) return;
+    var hasSteps=Array.isArray(d.steps)&&d.steps.some(function(s){ return (s.latex&&s.latex.trim())||(s.reason&&s.reason.trim()); });
+    var hasCol=!!(d.col&&d.col.gridValues&&Object.keys(d.col.gridValues).length);
+    var hasGraph=!!(d.graph&&((d.graph.points&&d.graph.points.length)||(d.graph.xLabel&&d.graph.xLabel.trim())||(d.graph.yLabel&&d.graph.yLabel.trim())));
+    if(!hasSteps&&!hasCol&&!hasGraph) return;
     out[qId]={
-      steps:d.steps.map(function(s){ return {id:s.id,latex:s.latex||'',reason:s.reason||''}; }),
-      stepSeq:d.stepSeq||d.steps.length
+      steps:hasSteps?d.steps.map(function(s){ return {id:s.id,latex:s.latex||'',reason:s.reason||''}; }):[],
+      stepSeq:d.stepSeq||(d.steps?d.steps.length:0),
+      col:hasCol?d.col:null,
+      graph:hasGraph?d.graph:null
     };
   });
   return out;
@@ -3703,15 +4176,15 @@ function restoreProgress(){
     if(saved&&saved.flagged)Object.assign(flagged,saved.flagged);
     if(saved&&saved.roughByQ&&typeof saved.roughByQ==='object'){
       Object.keys(saved.roughByQ).forEach(function(qId){
-        var r=saved.roughByQ[qId];
-        if(r&&Array.isArray(r.steps)){
-          _roughDataByQ[qId]={
-            steps:r.steps.map(function(s,idx){ return {id:s.id||('rs'+idx),latex:s.latex||'',reason:s.reason||'',_showNote:!!(s.reason&&s.reason.trim())}; }),
-            stepSeq:r.stepSeq||r.steps.length,
-            sketchSnapshot:null,
-            sketchStrokes:[]
-          };
-        }
+        var r=saved.roughByQ[qId]; if(!r) return;
+        _roughDataByQ[qId]={
+          steps:Array.isArray(r.steps)?r.steps.map(function(s,idx){ return {id:s.id||('rs'+idx),latex:s.latex||'',reason:s.reason||'',_showNote:!!(s.reason&&s.reason.trim())}; }):[],
+          stepSeq:r.stepSeq||(r.steps?r.steps.length:0),
+          sketchSnapshot:null,
+          sketchStrokes:[],
+          col:r.col||_roughDefaultCol(),
+          graph:r.graph||_roughDefaultGraph()
+        };
       });
     }
   }catch(_){}
