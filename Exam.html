@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <script>
@@ -348,16 +348,29 @@
     .tool-rail-btn{all:unset;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;color:var(--text2);}
     .tool-rail-btn.active{background:var(--accent);color:#fff;}
     .tool-panel-body{flex:1;min-width:0;display:flex;flex-direction:column;}
-    .tool-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);flex-shrink:0;}
-    .tool-panel-title{font-weight:800;font-size:14px;color:var(--text);}
+    .tool-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0;}
+    .tool-panel-title{font-weight:800;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tool-panel-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .tool-head-btn{all:unset;padding:4px 9px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;font-family:var(--font);white-space:nowrap;}
+    .tool-head-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .tool-head-btn.hidden{display:none;}
     .tool-panel-close{all:unset;width:26px;height:26px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2);cursor:pointer;}
     .tool-panel-content{flex:1;min-height:0;overflow:auto;padding:16px;}
     @media(min-width:1024px){
       .tool-panel{top:84px;right:24px;width:400px;height:min(640px,calc(100vh - 110px));border-radius:16px;}
+      .tool-panel.rough-mode{width:420px;top:84px;bottom:84px;right:18px;height:auto;}
+      #roughExpandBtn{display:none !important;}
     }
     @media(max-width:1023px){
       .tool-panel{left:0;right:0;bottom:0;top:8vh;border-radius:16px 16px 0 0;}
+      .tool-panel.rough-mode{top:auto;left:0;right:0;bottom:0;height:54dvh;border-radius:16px 16px 0 0;box-shadow:0 -10px 36px rgba(23,54,93,.22);}
+      .tool-panel.rough-mode.rough-expanded{height:86dvh;}
+      .tool-panel.rough-mode .tool-panel-rail{display:none;}
     }
+    .tool-panel.rough-mode.rough-docked{position:static;width:100%;height:auto;top:auto;right:auto;bottom:auto;left:auto;margin-top:14px;border-radius:var(--radius);box-shadow:0 4px 18px rgba(23,54,93,.08);}
+    .tool-panel.rough-mode.rough-docked .tool-panel-rail{display:none;}
+    .tool-panel.rough-mode .tool-panel-content{display:flex;flex-direction:column;overflow:hidden;padding:10px 12px;}
+    .tool-panel.rough-mode.rough-docked .tool-panel-content{overflow:visible;}
     /* Calculator */
     .calc-tabs{display:flex;gap:16px;font-size:12px;font-weight:700;margin-bottom:12px;}
     .calc-tab{color:var(--muted);cursor:pointer;padding-bottom:5px;}
@@ -376,28 +389,56 @@
     .ptable-el .sym{font-size:13px;font-weight:800;}
     .ptable-detail{margin-top:14px;padding:12px;background:var(--surface2);border-radius:10px;font-size:12.5px;color:var(--text);display:none;}
     .ptable-detail.on{display:block;}
-    /* Rough work pad — Steps (guided workbook) */
-    .rw-subtabs{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-    .rw-subtab{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:5px 10px;border-radius:999px;}
+    /* Rough work pad — Exercise Book Steps + Docked Keypad + Graph Sketch */
+    .rw-subtabs{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-shrink:0;}
+    .rw-subtab{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:5px 10px;border-radius:999px;display:inline-block;}
     .rw-subtab.active{background:var(--accent);color:#fff;}
     .rw-undo-redo{display:flex;gap:4px;}
     .rw-ur-btn{all:unset;width:26px;height:26px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2);cursor:pointer;}
-    .rw-step-row{margin-bottom:14px;}
-    .rw-step-top{display:flex;align-items:center;gap:8px;}
-    .rw-step-badge{flex:0 0 24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;}
-    .rw-mathfield{flex:1;min-width:0;border:1.5px solid var(--border2);border-radius:9px;padding:6px 10px;background:var(--surface2);font-size:17px;}
+    #roughStepsPane{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .rw-steps-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:2px;margin-bottom:8px;}
+    .tool-panel.rough-docked .rw-steps-scroll{max-height:260px;}
+    .rw-step-row{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .rw-step-row:last-child{border-bottom:none;margin-bottom:4px;}
+    .rw-step-top{display:flex;align-items:center;gap:7px;}
+    .rw-step-badge{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;font-family:var(--mono);}
+    .rw-mathfield{flex:1;min-width:0;border:1.5px solid var(--border2);border-radius:9px;padding:5px 9px;background:var(--surface);font-size:17px;color:var(--text);}
+    .rw-mathfield:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow);}
+    math-field.rw-mathfield::part(virtual-keyboard-toggle),
+    math-field.rw-mathfield::part(menu-toggle){display:none !important;}
+    .rw-note-toggle{all:unset;flex:0 0 auto;padding:3px 7px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);font-size:10.5px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;}
+    .rw-note-toggle:hover,.rw-note-toggle.active{border-color:var(--accent);color:var(--accent);}
     .rw-step-del{all:unset;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);cursor:pointer;}
-    .rw-reason-input{all:unset;display:block;width:100%;box-sizing:border-box;margin:6px 0 0 32px;padding:6px 9px;font-size:12px;font-style:italic;color:var(--text2);background:transparent;border-bottom:1px dashed var(--border2);}
-    .rw-reason-input:focus{border-bottom-color:var(--accent);}
-    .rw-suggest-wrap{display:none;flex-wrap:wrap;gap:6px;margin:6px 0 0 32px;}
-    .rw-suggest-chip{all:unset;padding:4px 10px;border-radius:999px;background:var(--accent-glow);color:var(--accent2);font-size:11px;font-weight:600;cursor:pointer;}
-    .rw-add-step-btn{all:unset;display:block;width:100%;box-sizing:border-box;border:1.5px dashed var(--border2);border-radius:10px;padding:10px;text-align:center;font-size:12.5px;color:var(--text2);font-weight:600;cursor:pointer;}
-    .rough-toolbar{display:flex;gap:8px;margin-bottom:10px;}
-    .rough-toolbar button{all:unset;padding:7px 12px;border-radius:8px;background:var(--surface2);font-size:12px;cursor:pointer;color:var(--text);}
-    .rough-toolbar button.active{background:var(--accent);color:#fff;}
-    #roughCanvas{width:100%;height:320px;background:#fff;border:1px solid var(--border);border-radius:10px;touch-action:none;cursor:crosshair;}
-    .rough-keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;}
-    .rough-keypad button{all:unset;display:flex;align-items:center;justify-content:center;height:36px;border-radius:8px;background:var(--surface2);font-weight:700;font-size:13px;color:var(--text);cursor:pointer;}
+    .rw-step-del:hover{color:var(--red);border-color:var(--red);}
+    .rw-note-wrap{margin:6px 0 0 29px;}
+    .rw-reason-input{all:unset;display:block;width:100%;box-sizing:border-box;padding:5px 8px;font-size:12px;font-style:italic;color:var(--text2);background:var(--surface2);border-radius:6px;border:1px solid var(--border);}
+    .rw-reason-input:focus{border-color:var(--accent);}
+    .rw-suggest-wrap{display:none;flex-wrap:wrap;gap:5px;margin-top:6px;}
+    .rw-suggest-chip{all:unset;padding:3px 9px;border-radius:999px;background:var(--accent-glow);color:var(--accent2);font-size:10.5px;font-weight:600;cursor:pointer;}
+    .rw-add-step-btn{all:unset;display:block;width:100%;box-sizing:border-box;border:1.5px dashed var(--border2);border-radius:9px;padding:7px;text-align:center;font-size:12px;color:var(--text2);font-weight:600;cursor:pointer;margin-top:4px;}
+    .rw-add-step-btn:hover{border-color:var(--accent);color:var(--accent);}
+    /* Docked Math Keypad */
+    .rw-keypad-dock{flex-shrink:0;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:8px;}
+    .rw-kp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;}
+    .rw-kp-tabs{display:flex;gap:4px;}
+    .rw-kp-tab{all:unset;padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;background:var(--surface);border:1px solid var(--border);}
+    .rw-kp-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .rw-kp-arrows{display:flex;gap:4px;}
+    .rw-kp-arrow{all:unset;width:30px;height:26px;border-radius:7px;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;}
+    .rw-kp-arrow:active{background:var(--surface3);}
+    .rw-kp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;}
+    .rw-kp-btn{all:unset;display:flex;align-items:center;justify-content:center;height:34px;border-radius:8px;background:var(--surface);border:1px solid var(--border2);font-weight:700;font-size:13.5px;color:var(--text);cursor:pointer;user-select:none;-webkit-user-select:none;}
+    .rw-kp-btn:active{background:var(--surface3);transform:scale(.97);}
+    .rw-kp-btn.op{background:var(--accent-glow);color:var(--accent2);border-color:rgba(36,89,166,.22);}
+    .rw-kp-btn.del{background:var(--red-glow);color:var(--red);border-color:rgba(220,38,38,.2);}
+    .rw-kp-btn.next{background:var(--green);color:#fff;border-color:var(--green);font-size:11.5px;}
+    .rw-kp-btn.next.wide{grid-column:span 2;}
+    /* Graph-paper Sketch Mode */
+    #roughSketchPane{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .rough-toolbar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;flex-shrink:0;}
+    .rough-toolbar button{all:unset;padding:6px 11px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);font-size:12px;font-weight:600;cursor:pointer;color:var(--text);}
+    .rough-toolbar button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    #roughCanvas{width:100%;flex:1;min-height:240px;height:300px;background-color:#FFFFFF;background-image:linear-gradient(to right,rgba(36,89,166,.10) 1px,transparent 1px),linear-gradient(to bottom,rgba(36,89,166,.10) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--border2);border-radius:10px;touch-action:none;cursor:crosshair;}
     /* Formula sheet */
     #formulaFrame{width:100%;height:100%;min-height:420px;border:none;border-radius:10px;background:#fff;}
     #micWarnToast.on{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
@@ -802,6 +843,7 @@
     </div>
 
     <div id="questionArea"></div>
+    <div id="roughInlineHost"></div>
   </div>
 
   <div class="monitor">
@@ -867,7 +909,11 @@
   <div class="tool-panel-body">
     <div class="tool-panel-head">
       <div class="tool-panel-title" id="toolPanelTitle">Tool</div>
-      <button type="button" class="tool-panel-close" onclick="closeToolPanel()">✕</button>
+      <div class="tool-panel-head-actions">
+        <button type="button" class="tool-head-btn hidden" id="roughExpandBtn" onclick="roughToggleExpand()">⤢ Full</button>
+        <button type="button" class="tool-head-btn hidden" id="roughDockBtn" onclick="roughToggleDock()">⬇ Dock</button>
+        <button type="button" class="tool-panel-close" onclick="closeToolPanel()">✕</button>
+      </div>
     </div>
     <div class="tool-panel-content" id="toolPanelContent"></div>
   </div>
@@ -3099,8 +3145,15 @@ function setupExamTools(){
   if(ribbon) ribbon.classList.toggle('hidden',!any);
 }
 var _activeToolId=null;
+var _roughDocked=false;
+var _roughExpanded=false;
+function _roughMovePanelHome(){
+  var panel=document.getElementById('toolPanel'), bd=document.getElementById('toolPanelBackdrop');
+  if(panel&&bd&&panel.parentNode!==bd.parentNode) bd.parentNode.insertBefore(panel, bd.nextSibling);
+}
 function openTool(id){
   _activeToolId=id;
+  var isRough=(id==='rough');
   var rail=document.getElementById('toolPanelRail');
   if(rail){
     rail.innerHTML=TOOLS_DEFS.filter(function(t){return quizMeta&&quizMeta[t.flag];}).map(function(t){
@@ -3109,41 +3162,73 @@ function openTool(id){
   }
   var def=TOOLS_DEFS.filter(function(t){return t.id===id;})[0];
   safeText('toolPanelTitle', def?def.label:'Tool');
+  var panel=document.getElementById('toolPanel'), bd=document.getElementById('toolPanelBackdrop');
+  var dockBtn=document.getElementById('roughDockBtn'), expBtn=document.getElementById('roughExpandBtn');
+  if(isRough){
+    if(bd) bd.classList.remove('on');
+    if(panel){
+      panel.classList.add('rough-mode');
+      panel.classList.toggle('rough-docked', _roughDocked);
+      panel.classList.toggle('rough-expanded', _roughExpanded && !_roughDocked);
+      if(_roughDocked){
+        var host=document.getElementById('roughInlineHost');
+        if(host && panel.parentNode!==host) host.appendChild(panel);
+      } else {
+        _roughMovePanelHome();
+      }
+    }
+    if(dockBtn){ dockBtn.classList.remove('hidden'); dockBtn.textContent=_roughDocked?'⬆ Float':'⬇ Dock'; }
+    if(expBtn){ expBtn.classList.toggle('hidden', _roughDocked); expBtn.textContent=_roughExpanded?'⤡ Half':'⤢ Full'; }
+  } else {
+    if(panel) panel.classList.remove('rough-mode','rough-expanded','rough-docked');
+    _roughMovePanelHome();
+    if(dockBtn) dockBtn.classList.add('hidden');
+    if(expBtn) expBtn.classList.add('hidden');
+    if(bd) bd.classList.add('on');
+  }
   var content=document.getElementById('toolPanelContent');
   if(content) content.innerHTML=_toolContentHtml(id);
   if(id==='calc'||id==='sci') _calcInit();
-  if(id==='rough') _roughPaneInit();
+  if(isRough) _roughPaneInit();
   if(id==='periodic') _periodicInit();
-  var panel=document.getElementById('toolPanel'), bd=document.getElementById('toolPanelBackdrop');
-  if(panel) panel.classList.add('on'); if(bd) bd.classList.add('on');
+  if(panel) panel.classList.add('on');
 }
 function closeToolPanel(){
   _activeToolId=null;
   var panel=document.getElementById('toolPanel'), bd=document.getElementById('toolPanelBackdrop');
-  if(panel) panel.classList.remove('on'); if(bd) bd.classList.remove('on');
+  if(panel) panel.classList.remove('on','rough-mode','rough-expanded','rough-docked');
+  _roughMovePanelHome();
+  if(bd) bd.classList.remove('on');
+}
+function roughToggleDock(){
+  _roughDocked=!_roughDocked;
+  if(_activeToolId==='rough') openTool('rough');
+}
+function roughToggleExpand(){
+  _roughExpanded=!_roughExpanded;
+  if(_activeToolId==='rough') openTool('rough');
 }
 function _toolContentHtml(id){
   if(id==='calc'||id==='sci') return _calcHtml(id);
   if(id==='rough') return '<div class="rw-subtabs">'
       +'<span><span class="rw-subtab'+(_roughSubTab==='steps'?' active':'')+'" onclick="roughSetSubTab(\'steps\')">📝 Steps</span>'
       +'<span class="rw-subtab'+(_roughSubTab==='sketch'?' active':'')+'" onclick="roughSetSubTab(\'sketch\')">✏️ Sketch</span></span>'
-      +'<span class="rw-undo-redo"><button type="button" class="rw-ur-btn" onclick="roughUndo()" title="Undo">↺</button><button type="button" class="rw-ur-btn" onclick="roughRedo()" title="Redo">↻</button></span>'
+      +'<span class="rw-undo-redo"><button type="button" class="rw-ur-btn" onmousedown="event.preventDefault()" onclick="roughUndo()" title="Undo">↺</button><button type="button" class="rw-ur-btn" onmousedown="event.preventDefault()" onclick="roughRedo()" title="Redo">↻</button></span>'
     +'</div>'
-    +'<div id="roughStepsPane" style="display:'+(_roughSubTab==='steps'?'block':'none')+'">'
-      +'<div id="roughStepsList"></div>'
-      +'<button type="button" class="rw-add-step-btn" onclick="roughAddStep()">+ Add Step</button>'
+    +'<div id="roughStepsPane" style="display:'+(_roughSubTab==='steps'?'flex':'none')+'">'
+      +'<div class="rw-steps-scroll">'
+        +'<div id="roughStepsList"></div>'
+        +'<button type="button" class="rw-add-step-btn" onclick="roughAddStep()">+ Add Step</button>'
+      +'</div>'
+      +'<div class="rw-keypad-dock" id="roughKeypadDock">'+_roughKeypadHtml()+'</div>'
     +'</div>'
-    +'<div id="roughSketchPane" style="display:'+(_roughSubTab==='sketch'?'block':'none')+'">'
+    +'<div id="roughSketchPane" style="display:'+(_roughSubTab==='sketch'?'flex':'none')+'">'
       +'<div class="rough-toolbar">'
-      +'<button type="button" id="roughPenBtn" class="active" onclick="roughSetMode(\'pen\')">✏️ Pen</button>'
-      +'<button type="button" id="roughEraseBtn" onclick="roughSetMode(\'erase\')">🧹 Eraser</button>'
-      +'<button type="button" id="roughTextBtn" onclick="roughSetMode(\'text\')">🔤 Text</button>'
+      +'<button type="button" id="roughPenBtn" class="'+(_rough.mode==='pen'?'active':'')+'" onclick="roughSetMode(\'pen\')">✏️ Pen</button>'
+      +'<button type="button" id="roughEraseBtn" class="'+(_rough.mode==='erase'?'active':'')+'" onclick="roughSetMode(\'erase\')">🧹 Eraser</button>'
+      +'<button type="button" onclick="roughSketchUndo()">↺ Undo</button>'
       +'<button type="button" onclick="roughClear()">🗑 Clear</button>'
       +'</div><canvas id="roughCanvas"></canvas>'
-      +'<div class="rough-keypad" id="roughKeypad">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','(',')','²','√'].map(function(k){
-        return '<button type="button" onclick="roughInsertChar(\''+(k==="'"?"\\'":k)+'\')">'+k+'</button>';
-      }).join('')+'</div>'
-      +'<div style="font-size:11px;color:var(--muted);margin-top:8px">Tap Text, then tap the pad to place a cursor — type on your keyboard or use the keypad above. Pen/Eraser work with touch or mouse.</div>'
     +'</div>';
   if(id==='periodic') return '<div class="ptable-grid" id="ptableGrid"></div><div class="ptable-detail" id="ptableDetail"></div>';
   if(id==='formula') return (quizMeta&&quizMeta.formulaSheetUrl)
@@ -3233,31 +3318,36 @@ function calcPress(k){
   _calcRender();
 }
 
-// ── Rough-work pad — two sub-tabs: Steps (a guided, numbered workbook with
-// a MathLive <math-field> per step for real editable formulas — fractions,
-// powers, roots, all click-into-and-edit, with MathLive's own undo/redo) and
-// Sketch (the original plain draw/erase/text canvas, for diagrams). Nothing
-// here is saved to the server — in-memory only for this tab, same as before.
+// ── Rough-work pad — two sub-tabs: Steps (clean exercise-book rows with
+// MathLive <math-field> + built-in docked keypad) and Sketch (graph-paper
+// canvas with stroke-based undo and destination-out eraser).
 var _roughSubTab='steps';
+var _roughKeypadTab='basic';
 var _roughSteps=[]; var _roughStepSeq=0; var _roughActiveField=null;
+var _isTouchDevice=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
 var RW_REASONS=['Subtracted from both sides','Added to both sides','Divided both sides','Multiplied both sides','Simplified','Expanded brackets','Factorised','Substituted values','Collected like terms'];
-// Steps and the Sketch drawing are scoped per QUESTION — switching questions
-// swaps them out, so Question 12's pad never shows Question 5's working.
-// The Steps/Sketch tab CHOICE itself stays a global preference (not reset
-// per question) since that's just a UI setting, not exam content.
 var _roughDataByQ={}; var _roughCurrentQId=null;
+var _rough={mode:'pen',drawing:false,snapshot:null,strokes:[],currentStroke:null,ctx:null,canvas:null};
+
 function _roughSaveCurrentQ(){
   if(_roughCurrentQId==null) return;
-  _roughDataByQ[_roughCurrentQId]={steps:_roughSteps,stepSeq:_roughStepSeq,sketchSnapshot:_rough.snapshot};
+  _roughDataByQ[_roughCurrentQId]={
+    steps:_roughSteps,
+    stepSeq:_roughStepSeq,
+    sketchSnapshot:_rough.snapshot,
+    sketchStrokes:_rough.strokes?_rough.strokes.slice():[]
+  };
 }
 function _roughSwapForQuestion(qId){
   if(qId===_roughCurrentQId) return;
   _roughSaveCurrentQ();
   var saved=_roughDataByQ[qId];
-  _roughSteps=saved?saved.steps:[];
-  _roughStepSeq=saved?saved.stepSeq:0;
+  _roughSteps=saved&&saved.steps?saved.steps:[];
+  _roughStepSeq=saved?(saved.stepSeq||0):0;
   _rough.snapshot=saved?saved.sketchSnapshot:null;
+  _rough.strokes=saved&&saved.sketchStrokes?saved.sketchStrokes.slice():[];
   _roughCurrentQId=qId;
+  _roughActiveField=null;
   if(_activeToolId==='rough'){
     var content=document.getElementById('toolPanelContent');
     if(content){ content.innerHTML=_toolContentHtml('rough'); _roughPaneInit(); }
@@ -3270,46 +3360,74 @@ function _roughPaneInit(){
 function roughSetSubTab(tab){
   _roughSubTab=tab;
   var sp=document.getElementById('roughStepsPane'), kp=document.getElementById('roughSketchPane');
-  if(sp) sp.style.display=tab==='steps'?'block':'none';
-  if(kp) kp.style.display=tab==='sketch'?'block':'none';
+  if(sp) sp.style.display=tab==='steps'?'flex':'none';
+  if(kp) kp.style.display=tab==='sketch'?'flex':'none';
   document.querySelectorAll('.rw-subtab').forEach(function(el){
     el.classList.toggle('active', el.textContent.indexOf(tab==='steps'?'Steps':'Sketch')!==-1);
   });
   _roughPaneInit();
 }
 function _roughRenderSteps(){
-  if(!_roughSteps.length) _roughSteps.push({id:'rs'+(_roughStepSeq++),latex:'',reason:''});
+  if(!_roughSteps.length) _roughSteps.push({id:'rs'+(_roughStepSeq++),latex:'',reason:'',_showNote:false});
   var list=document.getElementById('roughStepsList'); if(!list)return;
+  var touchAttr=_isTouchDevice?' inputmode="none"':'';
   list.innerHTML=_roughSteps.map(function(s,i){
+    var showNote=!!(s._showNote || (s.reason && s.reason.trim()));
     return '<div class="rw-step-row">'
       +'<div class="rw-step-top">'
         +'<div class="rw-step-badge">'+(i+1)+'</div>'
-        +'<math-field id="mf_'+s.id+'" class="rw-mathfield">'+esc(s.latex)+'</math-field>'
-        +'<button type="button" class="rw-step-del" onclick="roughDeleteStep(\''+s.id+'\')" title="Delete step">&times;</button>'
+        +'<math-field id="mf_'+s.id+'" class="rw-mathfield" math-virtual-keyboard-policy="manual"'+touchAttr+'>'+esc(s.latex)+'</math-field>'
+        +'<button type="button" class="rw-note-toggle'+(showNote?' active':'')+'" onmousedown="event.preventDefault()" onclick="roughToggleNote(\''+s.id+'\')" title="Add optional note">+ Note</button>'
+        +'<button type="button" class="rw-step-del" onmousedown="event.preventDefault()" onclick="roughDeleteStep(\''+s.id+'\')" title="Delete step">&times;</button>'
       +'</div>'
-      +'<input type="text" class="rw-reason-input" id="rr_'+s.id+'" placeholder="Why this step? e.g. Subtract 5 from both sides" value="'+esc(s.reason)+'" '
-        +'oninput="roughSetReason(\''+s.id+'\',this.value)" onfocus="roughShowSuggest(\''+s.id+'\')" onblur="roughHideSuggestSoon(\''+s.id+'\')">'
-      +'<div class="rw-suggest-wrap" id="sg_'+s.id+'"></div>'
+      +(showNote
+        ? '<div class="rw-note-wrap">'
+            +'<input type="text" class="rw-reason-input" id="rr_'+s.id+'" placeholder="Optional note (e.g. Subtract 5 from both sides)" value="'+esc(s.reason)+'" '
+              +'oninput="roughSetReason(\''+s.id+'\',this.value)" onfocus="roughShowSuggest(\''+s.id+'\')" onblur="roughHideSuggestSoon(\''+s.id+'\')">'
+            +'<div class="rw-suggest-wrap" id="sg_'+s.id+'"></div>'
+          +'</div>'
+        : '')
     +'</div>';
   }).join('');
+  var firstMf=null;
   _roughSteps.forEach(function(s){
     var mf=document.getElementById('mf_'+s.id); if(!mf)return;
-    mf.addEventListener('input',function(){ s.latex=mf.value; });
+    if(!firstMf) firstMf=mf;
+    try{ mf.mathVirtualKeyboardPolicy='manual'; }catch(_){}
+    mf.addEventListener('input',function(){ s.latex=mf.value; persistProgress(); });
     mf.addEventListener('focusin',function(){ _roughActiveField=mf; });
+    mf.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ e.preventDefault(); roughAddStep(); }
+    });
   });
+  if(!_roughActiveField || !document.body.contains(_roughActiveField)) _roughActiveField=firstMf;
 }
 function roughAddStep(){
-  _roughSteps.push({id:'rs'+(_roughStepSeq++),latex:'',reason:''});
+  _roughSteps.push({id:'rs'+(_roughStepSeq++),latex:'',reason:'',_showNote:false});
   _roughRenderSteps();
+  persistProgress();
   var newest=_roughSteps[_roughSteps.length-1];
-  setTimeout(function(){ var mf=document.getElementById('mf_'+newest.id); if(mf&&mf.focus) mf.focus(); },50);
+  setTimeout(function(){
+    var mf=document.getElementById('mf_'+newest.id);
+    if(mf){ _roughActiveField=mf; if(mf.focus) mf.focus(); }
+  },40);
 }
 function roughDeleteStep(id){
   _roughSteps=_roughSteps.filter(function(s){ return s.id!==id; });
   _roughRenderSteps();
+  persistProgress();
+}
+function roughToggleNote(id){
+  var s=_roughSteps.filter(function(x){ return x.id===id; })[0]; if(!s)return;
+  s._showNote=!(s._showNote || (s.reason && s.reason.trim()));
+  _roughRenderSteps();
+  if(s._showNote){
+    setTimeout(function(){ var inp=document.getElementById('rr_'+id); if(inp) inp.focus(); },30);
+  }
 }
 function roughSetReason(id,val){
-  var s=_roughSteps.filter(function(x){ return x.id===id; })[0]; if(s) s.reason=val;
+  var s=_roughSteps.filter(function(x){ return x.id===id; })[0];
+  if(s){ s.reason=val; persistProgress(); }
 }
 function roughShowSuggest(id){
   var wrap=document.getElementById('sg_'+id); if(!wrap)return;
@@ -3319,32 +3437,120 @@ function roughShowSuggest(id){
   }).join('');
 }
 function roughHideSuggestSoon(id){
-  // Short delay so a suggestion-chip click (which fires before this blur via
-  // the chip's own mousedown preventDefault) still lands before we hide it.
   setTimeout(function(){ var w=document.getElementById('sg_'+id); if(w) w.style.display='none'; },150);
 }
 function roughPickReason(id,text){
-  var s=_roughSteps.filter(function(x){ return x.id===id; })[0]; if(s) s.reason=text;
+  var s=_roughSteps.filter(function(x){ return x.id===id; })[0];
+  if(s){ s.reason=text; s._showNote=true; persistProgress(); }
   var inp=document.getElementById('rr_'+id); if(inp) inp.value=text;
   var wrap=document.getElementById('sg_'+id); if(wrap) wrap.style.display='none';
 }
-// Targets whichever math-field was last focused — MathLive's own undo/redo
-// history, not something we track ourselves. Wrapped in try/catch: if a
-// future MathLive version renames this command, these buttons just no-op
-// instead of throwing (Ctrl+Z/Ctrl+Y inside the field itself still work
-// natively either way).
-function roughUndo(){ try{ if(_roughActiveField) _roughActiveField.executeCommand('undo'); }catch(e){} }
-function roughRedo(){ try{ if(_roughActiveField) _roughActiveField.executeCommand('redo'); }catch(e){} }
 
-var _rough={mode:'pen',drawing:false,snapshot:null,ctx:null,canvas:null,textCursor:null};
+// ── Built-in Docked Math Keypad ──
+var RW_KEYPAD_BASIC=[
+  {l:'7',v:'7'},{l:'8',v:'8'},{l:'9',v:'9'},{l:'÷',v:'\\div',c:'op'},{l:'⌫',cmd:'deleteBackward',c:'del'},
+  {l:'4',v:'4'},{l:'5',v:'5'},{l:'6',v:'6'},{l:'×',v:'\\times',c:'op'},{l:'□/□',v:'\\frac{#@}{#?}',c:'op'},
+  {l:'1',v:'1'},{l:'2',v:'2'},{l:'3',v:'3'},{l:'−',v:'-',c:'op'},{l:'( )',v:'(#@)',c:'op'},
+  {l:'0',v:'0'},{l:'.',v:'.'},{l:'=',v:'=',c:'op'},{l:'+',v:'+',c:'op'},{l:'↵ Next',cmd:'nextStep',c:'next'}
+];
+var RW_KEYPAD_MORE=[
+  {l:'x',v:'x'},{l:'y',v:'y'},{l:'a',v:'a'},{l:'b',v:'b'},{l:'⌫',cmd:'deleteBackward',c:'del'},
+  {l:'x²',v:'^{2}',c:'op'},{l:'xⁿ',v:'^{#?}',c:'op'},{l:'√',v:'\\sqrt{#@}',c:'op'},{l:'π',v:'\\pi',c:'op'},{l:'%',v:'\\%',c:'op'},
+  {l:':',v:':'},{l:'°',v:'^{\\circ}',c:'op'},{l:'<',v:'<',c:'op'},{l:'>',v:'>',c:'op'},{l:'±',v:'\\pm',c:'op'},
+  {l:'≤',v:'\\le',c:'op'},{l:'≥',v:'\\ge',c:'op'},{l:'≠',v:'\\ne',c:'op'},{l:'↵ Next',cmd:'nextStep',c:'next wide'}
+];
+function _roughKeypadHtml(){
+  var keys=_roughKeypadTab==='more'?RW_KEYPAD_MORE:RW_KEYPAD_BASIC;
+  return '<div class="rw-kp-head">'
+      +'<div class="rw-kp-tabs">'
+        +'<button type="button" class="rw-kp-tab'+(_roughKeypadTab==='basic'?' active':'')+'" onmousedown="event.preventDefault()" onclick="roughSetKeypadTab(\'basic\')">123 Basic</button>'
+        +'<button type="button" class="rw-kp-tab'+(_roughKeypadTab==='more'?' active':'')+'" onmousedown="event.preventDefault()" onclick="roughSetKeypadTab(\'more\')">x² More</button>'
+      +'</div>'
+      +'<div class="rw-kp-arrows">'
+        +'<button type="button" class="rw-kp-arrow" onmousedown="event.preventDefault()" onclick="roughKeypadCmd(\'moveToPreviousChar\')" title="Move cursor left">◀</button>'
+        +'<button type="button" class="rw-kp-arrow" onmousedown="event.preventDefault()" onclick="roughKeypadCmd(\'moveToNextChar\')" title="Move cursor right">▶</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="rw-kp-grid">'+keys.map(function(k,idx){
+      var cls='rw-kp-btn'+(k.c?' '+k.c:'');
+      var act=k.cmd?('roughKeypadCmd(\''+k.cmd+'\')'):('roughKeypadInsert('+idx+')');
+      return '<button type="button" class="'+cls+'" onmousedown="event.preventDefault()" onclick="'+act+'">'+esc(k.l)+'</button>';
+    }).join('')+'</div>';
+}
+function roughSetKeypadTab(tab){
+  _roughKeypadTab=tab;
+  var dock=document.getElementById('roughKeypadDock');
+  if(dock) dock.innerHTML=_roughKeypadHtml();
+}
+function _roughEnsureField(){
+  if(_roughActiveField && document.body.contains(_roughActiveField)) return _roughActiveField;
+  var first=document.querySelector('#roughStepsList math-field');
+  if(first){ _roughActiveField=first; if(first.focus) first.focus(); }
+  return _roughActiveField;
+}
+function _roughSyncField(mf){
+  if(!mf||!mf.id) return;
+  var sid=mf.id.replace(/^mf_/,'');
+  var s=_roughSteps.filter(function(x){ return x.id===sid; })[0];
+  if(s){ s.latex=mf.value; persistProgress(); }
+}
+function roughKeypadInsert(idx){
+  var keys=_roughKeypadTab==='more'?RW_KEYPAD_MORE:RW_KEYPAD_BASIC;
+  var k=keys[idx]; if(!k) return;
+  var mf=_roughEnsureField(); if(!mf) return;
+  try{
+    if(mf.focus) mf.focus();
+    mf.executeCommand(['insert', k.v]);
+    _roughSyncField(mf);
+  }catch(_){}
+}
+function roughKeypadCmd(cmd){
+  if(cmd==='nextStep'){ roughAddStep(); return; }
+  var mf=_roughEnsureField(); if(!mf) return;
+  try{
+    if(mf.focus) mf.focus();
+    mf.executeCommand(cmd);
+    _roughSyncField(mf);
+  }catch(_){}
+}
+function roughUndo(){
+  if(_roughSubTab==='sketch'){ roughSketchUndo(); return; }
+  try{ if(_roughActiveField){ _roughActiveField.executeCommand('undo'); _roughSyncField(_roughActiveField); } }catch(e){}
+}
+function roughRedo(){
+  try{ if(_roughActiveField){ _roughActiveField.executeCommand('redo'); _roughSyncField(_roughActiveField); } }catch(e){}
+}
+
+// ── Graph-Paper Sketch Mode (stroke-based Undo + destination-out Eraser) ──
+function _roughRedrawStrokes(){
+  var cv=_rough.canvas, ctx=_rough.ctx; if(!cv||!ctx) return;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  (_rough.strokes||[]).forEach(function(st){
+    if(!st.points||!st.points.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation=(st.mode==='erase')?'destination-out':'source-over';
+    ctx.lineWidth=(st.mode==='erase')?20:2.5;
+    ctx.strokeStyle=(st.mode==='erase')?'rgba(0,0,0,1)':'#17365D';
+    ctx.beginPath();
+    ctx.moveTo(st.points[0].x,st.points[0].y);
+    for(var i=1;i<st.points.length;i++) ctx.lineTo(st.points[i].x,st.points[i].y);
+    if(st.points.length===1) ctx.lineTo(st.points[0].x+0.1,st.points[0].y+0.1);
+    ctx.stroke();
+    ctx.restore();
+  });
+  try{_rough.snapshot=cv.toDataURL();}catch(_){}
+}
 function _roughInit(){
   var cv=document.getElementById('roughCanvas'); if(!cv)return;
   var rect=cv.getBoundingClientRect();
-  cv.width=rect.width; cv.height=rect.height;
+  cv.width=rect.width||360; cv.height=rect.height||300;
   var ctx=cv.getContext('2d');
   ctx.lineCap='round'; ctx.lineJoin='round';
-  _rough.ctx=ctx; _rough.canvas=cv; _rough.textCursor=null;
-  if(_rough.snapshot){
+  _rough.ctx=ctx; _rough.canvas=cv;
+  if(_rough.strokes&&_rough.strokes.length){
+    _roughRedrawStrokes();
+  } else if(_rough.snapshot){
     var img=new Image();
     img.onload=function(){ ctx.drawImage(img,0,0,cv.width,cv.height); };
     img.src=_rough.snapshot;
@@ -3356,51 +3562,50 @@ function _roughInit(){
   function start(e){
     e.preventDefault();
     var p=pos(e);
-    if(_rough.mode==='text'){ _rough.textCursor={x:p.x,y:p.y}; return; }
-    _rough.drawing=true; ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    _rough.drawing=true;
+    _rough.currentStroke={mode:_rough.mode,points:[p]};
+    ctx.save();
+    ctx.globalCompositeOperation=(_rough.mode==='erase')?'destination-out':'source-over';
+    ctx.lineWidth=(_rough.mode==='erase')?20:2.5;
+    ctx.strokeStyle=(_rough.mode==='erase')?'rgba(0,0,0,1)':'#17365D';
+    ctx.beginPath(); ctx.moveTo(p.x,p.y);
   }
   function move(e){
-    if(_rough.mode==='text'||!_rough.drawing)return; e.preventDefault();
+    if(!_rough.drawing)return; e.preventDefault();
     var p=pos(e);
-    ctx.lineWidth=_rough.mode==='erase'?18:2.5;
-    ctx.strokeStyle=_rough.mode==='erase'?'#ffffff':'#17365D';
+    if(_rough.currentStroke) _rough.currentStroke.points.push(p);
     ctx.lineTo(p.x,p.y); ctx.stroke();
   }
-  function end(){ if(!_rough.drawing)return; _rough.drawing=false; try{_rough.snapshot=cv.toDataURL();}catch(_){} }
+  function end(){
+    if(!_rough.drawing)return;
+    _rough.drawing=false;
+    ctx.restore();
+    if(_rough.currentStroke&&_rough.currentStroke.points.length){
+      if(!_rough.strokes) _rough.strokes=[];
+      _rough.strokes.push(_rough.currentStroke);
+    }
+    _rough.currentStroke=null;
+    try{_rough.snapshot=cv.toDataURL();}catch(_){}
+  }
   cv.onmousedown=start; cv.onmousemove=move; cv.onmouseup=end; cv.onmouseleave=end;
   cv.ontouchstart=start; cv.ontouchmove=move; cv.ontouchend=end;
 }
 function roughSetMode(m){
   _rough.mode=m;
-  var pen=document.getElementById('roughPenBtn'), er=document.getElementById('roughEraseBtn'), tx=document.getElementById('roughTextBtn');
+  var pen=document.getElementById('roughPenBtn'), er=document.getElementById('roughEraseBtn');
   if(pen) pen.classList.toggle('active',m==='pen');
   if(er) er.classList.toggle('active',m==='erase');
-  if(tx) tx.classList.toggle('active',m==='text');
+}
+function roughSketchUndo(){
+  if(!_rough.strokes||!_rough.strokes.length) return;
+  _rough.strokes.pop();
+  _roughRedrawStrokes();
 }
 function roughClear(){
   var cv=document.getElementById('roughCanvas'); if(!cv)return;
   cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
-  _rough.snapshot=null; _rough.textCursor=null;
+  _rough.snapshot=null; _rough.strokes=[]; _rough.currentStroke=null;
 }
-// Keypad buttons and the physical keyboard both feed this — a plain
-// draw-text-at-the-cursor scratchpad, not a real editor: no backspace
-// erase (use the Eraser for mistakes), simple wrap at the canvas edge.
-function roughInsertChar(ch){
-  var ctx=_rough.ctx, cv=_rough.canvas; if(!ctx||!cv)return;
-  if(!_rough.textCursor) _rough.textCursor={x:14,y:28};
-  if(ch==='\n'){ _rough.textCursor={x:14,y:_rough.textCursor.y+28}; return; }
-  ctx.font='20px sans-serif'; ctx.fillStyle='#17365D';
-  ctx.fillText(ch,_rough.textCursor.x,_rough.textCursor.y);
-  _rough.textCursor.x+=ctx.measureText(ch).width+2;
-  if(_rough.textCursor.x>cv.width-24){ _rough.textCursor.x=14; _rough.textCursor.y+=28; }
-  try{_rough.snapshot=cv.toDataURL();}catch(_){}
-}
-document.addEventListener('keydown',function(e){
-  if(_rough.mode!=='text'||!_rough.textCursor)return;
-  var panel=document.getElementById('toolPanel'); if(!panel||!panel.classList.contains('on'))return;
-  if(e.key==='Enter'){ roughInsertChar('\n'); e.preventDefault(); return; }
-  if(e.key.length===1){ roughInsertChar(e.key); e.preventDefault(); }
-});
 
 // ── Periodic table — a curated set of the elements actually covered by a
 // typical secondary-school chemistry curriculum, not all 118: better a
@@ -3471,9 +3676,23 @@ function updateDots(){
 function _examProgressKey(){
   return 'edurena_exam_progress_v1_'+String(student.examCode||'')+'_'+String(student.email||'');
 }
+function _roughExportStepsByQ(){
+  _roughSaveCurrentQ();
+  var out={};
+  Object.keys(_roughDataByQ).forEach(function(qId){
+    var d=_roughDataByQ[qId]; if(!d||!d.steps||!d.steps.length) return;
+    var hasContent=d.steps.some(function(s){ return (s.latex&&s.latex.trim())||(s.reason&&s.reason.trim()); });
+    if(!hasContent) return;
+    out[qId]={
+      steps:d.steps.map(function(s){ return {id:s.id,latex:s.latex||'',reason:s.reason||''}; }),
+      stepSeq:d.stepSeq||d.steps.length
+    };
+  });
+  return out;
+}
 function persistProgress(){
   if(!quizMeta||quizMeta.quizType==='adaptive')return;
-  try{ localStorage.setItem(_examProgressKey(),JSON.stringify({answers:answers,flagged:flagged,savedAt:Date.now()})); }catch(_){}
+  try{ localStorage.setItem(_examProgressKey(),JSON.stringify({answers:answers,flagged:flagged,roughByQ:_roughExportStepsByQ(),savedAt:Date.now()})); }catch(_){}
 }
 function restoreProgress(){
   if(!quizMeta||quizMeta.quizType==='adaptive')return;
@@ -3482,6 +3701,19 @@ function restoreProgress(){
     var saved=JSON.parse(raw);
     if(saved&&saved.answers)Object.assign(answers,saved.answers);
     if(saved&&saved.flagged)Object.assign(flagged,saved.flagged);
+    if(saved&&saved.roughByQ&&typeof saved.roughByQ==='object'){
+      Object.keys(saved.roughByQ).forEach(function(qId){
+        var r=saved.roughByQ[qId];
+        if(r&&Array.isArray(r.steps)){
+          _roughDataByQ[qId]={
+            steps:r.steps.map(function(s,idx){ return {id:s.id||('rs'+idx),latex:s.latex||'',reason:s.reason||'',_showNote:!!(s.reason&&s.reason.trim())}; }),
+            stepSeq:r.stepSeq||r.steps.length,
+            sketchSnapshot:null,
+            sketchStrokes:[]
+          };
+        }
+      });
+    }
   }catch(_){}
 }
 function clearProgress(){
