@@ -318,32 +318,92 @@ code { font-family: var(--mono); font-size: 11px; background: var(--surface2); p
 .fg select option { background: var(--surface); }
 .fg input[type="datetime-local"] { color-scheme: light; }
 
-/* CREATE QUIZ — grouped layout + live summary (scoped to #tp-create only,
+/* CREATE QUIZ — 4-step wizard + live summary (scoped to #tp-create only,
    deliberately not touching .card/.ct so every other tab is unaffected) */
-.cq-layout { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+.cq-stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; }
+.cq-step-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s ease; white-space: nowrap; font-family: var(--font); }
+.cq-step-pill:hover { border-color: var(--border2); color: var(--text); }
+.cq-step-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 10px var(--accent-bg); }
+body.dark .cq-step-pill.active { color: #0d1117; }
+.cq-step-num { width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,0.08); font-family: var(--mono); font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+body.dark .cq-step-num { background: rgba(255,255,255,0.10); }
+.cq-step-pill.active .cq-step-num { background: rgba(255,255,255,0.22); color: inherit; }
+body.dark .cq-step-pill.active .cq-step-num { background: rgba(0,0,0,0.18); }
+.cq-step-line { flex: 1; min-width: 14px; height: 0; border-top: 1px dashed var(--border2); }
+
+.cq-layout { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
 .cq-main { min-width: 0; }
-.cq-group { margin-bottom: 26px; }
-.cq-group-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; padding-left: 2px; }
-.cq-group-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg,#fff); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: var(--mono); }
-.cq-group-title { font-size: 13px; font-weight: 700; letter-spacing: .2px; }
-.cq-group-desc { font-size: 11.5px; color: var(--text2); margin-top: 1px; }
-.cq-group .card { margin-bottom: 10px; }
-.cq-group .card:last-child { margin-bottom: 0; }
-.ct .cq-ico { margin-right: 6px; }
+.cq-step-panel { display: none; }
+.cq-step-panel.active { display: block; }
+.cq-step-panel .card { margin-bottom: 12px; }
+.cq-step-panel .card:last-child { margin-bottom: 0; }
+
+.ct .cq-ico { display: inline-flex; align-items: center; justify-content: center; margin-right: 7px; color: var(--accent); vertical-align: -2px; }
+
+/* Quiz Type Visual Cards */
+.cq-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cq-type-card { text-align: left; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; cursor: pointer; transition: all .15s ease; display: flex; flex-direction: column; gap: 6px; font-family: var(--font); color: var(--text); }
+.cq-type-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.cq-type-card.active { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 0 1px var(--accent), 0 0 20px var(--accent-bg); }
+.cq-type-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text2); transition: all .15s ease; }
+.cq-type-card.active .cq-type-icon { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.dark .cq-type-card.active .cq-type-icon { color: #0d1117; }
+.cq-type-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.cq-type-sub { font-size: 11px; color: var(--text2); line-height: 1.35; }
+
+/* Question Source Segmented Pills */
+.cq-seg-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.cq-seg-pill { padding: 6px 12px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text2); font-size: 12px; font-weight: 600; font-family: var(--font); cursor: pointer; transition: all .15s ease; }
+.cq-seg-pill:hover { color: var(--text); }
+.cq-seg-pill.active { background: var(--surface); border-color: var(--accent-border); color: var(--accent-text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+body.dark .cq-seg-pill.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+
+/* Step 2 Empty State */
+.cq-empty-state { background: var(--surface); border: 1px dashed var(--border2); border-radius: var(--r); padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 12px; }
+.cq-empty-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.cq-empty-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.cq-empty-desc { font-size: 12px; color: var(--text2); max-width: 340px; line-height: 1.45; }
+
+/* Step 3 Compact 2-Column Toggle Grid */
+.cq-tog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cq-tog-tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.cq-tog-tile-full { grid-column: 1 / -1; }
+.cq-tog-tile .tl { font-size: 12px; font-weight: 600; }
+.cq-tog-tile .td { font-size: 10.5px; color: var(--text2); margin-top: 2px; line-height: 1.35; }
+#formula-sheet-upload-wrap { grid-column: 1 / -1; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; margin-top: 0 !important; }
+
+/* Collapsible cards (Step 4) */
 .cq-collapsible .ct { cursor: pointer; user-select: none; display: flex; align-items: center; }
 .cq-collapsible .cq-chevron { margin-left: auto; font-size: 11px; color: var(--text3); transition: transform .15s; }
 .cq-collapsible.open .cq-chevron { transform: rotate(180deg); }
 .cq-collapsible-body { display: none; margin-top: 12px; }
 .cq-collapsible.open .cq-collapsible-body { display: block; }
+
+/* Sticky Quiz Summary Card */
 .cq-summary { position: sticky; top: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
 .cq-summary-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text2); margin-bottom: 10px; }
 .cq-summary-row { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
-.cq-summary-row:last-child { border-bottom: none; }
+.cq-summary-row:last-of-type { border-bottom: none; }
 .cq-summary-row span { color: var(--text2); }
 .cq-summary-row strong { font-family: var(--mono); font-weight: 600; text-align: right; word-break: break-word; }
+.cq-summary-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.cq-summary-pills:empty { display: none; }
+.cq-summary-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: var(--accent-bg); color: var(--accent-text); border: 1px solid var(--accent-border); }
+.cq-summary-actions { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+.cq-summary-actions .btn { width: 100%; justify-content: center; text-align: center; }
+.cq-summary-subactions { display: flex; gap: 7px; }
+.cq-summary-subactions .btn { flex: 1; }
+.cq-mobile-actions { display: none; }
+
 @media (max-width: 900px) {
   .cq-layout { grid-template-columns: 1fr; }
   .cq-summary { position: static; order: -1; }
+  .cq-summary-actions { display: none; }
+  .cq-mobile-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+}
+@media (max-width: 720px) {
+  .cq-type-grid { grid-template-columns: 1fr; }
+  .cq-tog-grid { grid-template-columns: 1fr; }
 }
 
 /* PASSWORD REVEAL */
@@ -364,7 +424,7 @@ code { font-family: var(--mono); font-size: 11px; background: var(--surface2); p
 .tl { font-size: 12.5px; font-weight: 500; }
 .td { font-size: 11px; color: var(--text2); margin-top: 2px; }
 .tog { width: 34px; height: 18px; background: var(--surface3); border-radius: 9px; position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; border: 1px solid var(--border2); }
-.tog.on { background: var(--text); border-color: var(--text); }
+.tog.on { background: var(--accent); border-color: var(--accent); }
 .tog::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; border-radius: 50%; transition: left .15s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 
 /* v5.5: tog 'on' state knob position */
@@ -853,286 +913,318 @@ body.dark .tb-badge { background: rgba(35,209,139,.1); border-color: rgba(35,209
 
       <!-- CREATE QUIZ -->
       <div class="tp" id="tp-create">
-        <div class="sh"><h2>Create New Quiz</h2></div>
+        <div class="cq-stepper" id="cq-stepper" role="tablist" aria-label="Create Quiz Steps">
+          <button type="button" class="cq-step-pill active" data-step="1" onclick="cqGoStep(1)"><span class="cq-step-num">1</span>Setup</button>
+          <span class="cq-step-line" aria-hidden="true"></span>
+          <button type="button" class="cq-step-pill" data-step="2" onclick="cqGoStep(2)"><span class="cq-step-num">2</span>Content</button>
+          <span class="cq-step-line" aria-hidden="true"></span>
+          <button type="button" class="cq-step-pill" data-step="3" onclick="cqGoStep(3)"><span class="cq-step-num">3</span>Rules &amp; Tools</button>
+          <span class="cq-step-line" aria-hidden="true"></span>
+          <button type="button" class="cq-step-pill" data-step="4" onclick="cqGoStep(4)"><span class="cq-step-num">4</span>Review</button>
+        </div>
+
         <div class="cq-layout">
         <div class="cq-main">
 
-        <div class="cq-group">
-          <div class="cq-group-head"><span class="cq-group-num">1</span><div><div class="cq-group-title">Setup</div><div class="cq-group-desc">What kind of quiz, and which content it draws from</div></div></div>
-        <div class="card">
-          <div class="ct"><span class="cq-ico">🎯</span>Quiz Type</div>
-          <div class="fgrid c1" style="margin-bottom:0">
-            <div class="fg"><label>Type *
-                <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop" id="c-type-desc">Standard timed exam with proctoring. Questions are drawn from the question bank and shuffled for each student.</span></span>
-              </label>
-              <select id="c-quiz-type" onchange="onQuizTypeChange()">
-                <option value="standard">Standard Proctored Exam</option>
-                <option value="jamb">Subject-Sectioned Exam</option>
-                <option value="adaptive">Adaptive Difficulty Exam</option>
-              </select>
+        <!-- STEP 1: SETUP -->
+        <div class="cq-step-panel active" id="cq-step-1">
+          <div class="card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Quiz Type
+              <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop" id="c-type-desc">Standard timed exam with proctoring. Questions are drawn from the question bank and shuffled for each student.</span></span>
             </div>
-          </div>
-          <div class="fg hidden" id="adaptive-mode-inline" style="margin-top:10px">
-            <label>Adaptive Mode
-              <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Every student starts at Medium and moves up or down from there. Points, question cap, and promotion threshold are further down in Content.</span></span>
-            </label>
-            <select id="ad-mode" onchange="onAdaptiveModeChange()">
-              <option value="question">Question-Adaptive — each question gets easier/harder based on the last answer (forward-only, no going back)</option>
-              <option value="subject">Subject-Adaptive — each subject's questions get easier/harder based on performance in that subject (free navigation within a subject, locked once you move on)</option>
+            <select id="c-quiz-type" class="hidden" onchange="onQuizTypeChange()">
+              <option value="standard">Standard Proctored Exam</option>
+              <option value="jamb">Subject-Sectioned Exam</option>
+              <option value="adaptive">Adaptive Difficulty Exam</option>
             </select>
-          </div>
-        </div>
-        <div class="card" id="question-source-card">
-          <div class="ct"><span class="cq-ico">📚</span>Question Source</div>
-          <div class="fgrid" style="margin-bottom:0">
-            <div class="fg"><label>Source</label>
-              <select id="c-question-source" onchange="onQuestionSourceChange()">
-                <option value="school">My School's Bank</option>
-                <option value="edurena" id="qs-opt-edurena">Edurena Question Bank</option>
-                <option value="archived">Archived Questions</option>
+            <div class="cq-type-grid" id="cq-type-cards">
+              <button type="button" class="cq-type-card active" data-type="standard" onclick="selectQuizTypeCard('standard')">
+                <span class="cq-type-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                <span class="cq-type-title">Standard Exam</span>
+                <span class="cq-type-sub">Timed exam with shuffled questions from the bank</span>
+              </button>
+              <button type="button" class="cq-type-card" data-type="jamb" onclick="selectQuizTypeCard('jamb')">
+                <span class="cq-type-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+                <span class="cq-type-title">Subject-Sectioned</span>
+                <span class="cq-type-sub">Ordered subject sections with optional per-subject timers</span>
+              </button>
+              <button type="button" class="cq-type-card" data-type="adaptive" onclick="selectQuizTypeCard('adaptive')">
+                <span class="cq-type-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                <span class="cq-type-title">Adaptive Difficulty</span>
+                <span class="cq-type-sub">Questions scale Easy, Medium, or Hard by performance</span>
+              </button>
+            </div>
+            <div class="fg hidden" id="adaptive-mode-inline" style="margin-top:12px">
+              <label>Adaptive Mode
+                <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Every student starts at Medium and moves up or down from there. Points, question cap, and promotion threshold are in Step 2 (Content).</span></span>
+              </label>
+              <select id="ad-mode" onchange="onAdaptiveModeChange()">
+                <option value="question">Question-Adaptive — each question gets easier/harder based on the last answer (forward-only, no going back)</option>
+                <option value="subject">Subject-Adaptive — each subject's questions get easier/harder based on performance in that subject (free navigation within a subject, locked once you move on)</option>
               </select>
             </div>
           </div>
-        </div>
-        <div class="card">
-          <div class="ct"><span class="cq-ico">✍️</span>Basic Info</div>
-          <div class="fgrid" style="margin-bottom:10px">
-            <div class="fg"><label>Quiz Title *</label><input type="text" id="c-title" placeholder="e.g. Week 1 Maths Exam" oninput="updateQuizSummary()"></div>
-            <div class="fg"><label>Exam Code *</label><input type="text" id="c-code" placeholder="e.g. MATH7A-W1" style="font-family:var(--mono)" oninput="updateQuizSummary()"></div>
-          </div>
-          <div class="fgrid c3">
-            <div class="fg"><label>Class *</label><select id="c-class" onchange="onClassChange();updateQuizSummary()"><option value="">— Select —</option></select></div>
-            <div class="fg" id="c-week-wrap"><label>Week *</label><select id="c-week" onchange="onWeekChange()" disabled><option value="">— Select —</option></select></div>
-            <div class="fg" id="overall-duration-row"><label>Duration (min)</label><input type="number" id="c-dur" value="30" min="5" max="180"></div>
-          </div>
-          <div class="hidden" id="section-timer-block">
-            <div class="ct">Section Timer <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— Subject-Sectioned / Subject-Adaptive only</span><span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Set the "Order" for each subject below to control which comes first. When using a per-subject timer, also set each subject's own duration.</span></span></div>
-            <div class="fg" style="margin-bottom:10px;max-width:280px">
-              <label>Timer Mode</label>
-              <select id="c-timer-mode" onchange="updateDurationVisibility()">
-                <option value="overall">One overall timer for the whole exam</option>
-                <option value="per_subject">Separate timer per subject</option>
-              </select>
+
+          <div class="card" id="question-source-card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Question Source</div>
+            <select id="c-question-source" class="hidden" onchange="onQuestionSourceChange()">
+              <option value="school">My School's Bank</option>
+              <option value="edurena" id="qs-opt-edurena">Edurena Question Bank</option>
+              <option value="archived">Archived Questions</option>
+            </select>
+            <div class="cq-seg-bar" id="cq-source-pills" role="group" aria-label="Question Source">
+              <button type="button" class="cq-seg-pill active" data-source="school" onclick="selectQuestionSourcePill('school')">My School's Bank</button>
+              <button type="button" class="cq-seg-pill" id="qs-pill-edurena" data-source="edurena" onclick="selectQuestionSourcePill('edurena')">Edurena Bank</button>
+              <button type="button" class="cq-seg-pill" data-source="archived" onclick="selectQuestionSourcePill('archived')">Archived</button>
             </div>
           </div>
-          <div class="fgrid" style="margin-top:10px">
-            <div class="fg hidden" id="c-topics-basicinfo"><label>Topics</label><div class="td" style="font-size:11.5px;margin-top:6px;color:var(--text2)">Pick a class &amp; week, then choose which topics to include or exclude from the adaptive pool, below.</div></div>
-            <div class="fg hidden" id="c-archive-wrap"><label>Archive *</label><select id="c-archive" onchange="onArchiveBankChange()"><option value="">— Select an archive —</option></select></div>
-          </div>
-          <!-- Topics available for the picked class + week range — load up
-               like the excluded-weeks checkboxes below; all included by
-               default, uncheck to exclude. Empty (no topics tagged yet)
-               just stays hidden, nothing breaks. -->
-          <div id="topic-checks-block" style="display:none;margin-top:10px;padding:12px;background:var(--surface2);border-radius:8px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
-              <div>
-                <div class="tl" style="font-size:13px">Include / exclude topics</div>
-                <div class="td" style="font-size:11.5px;margin-top:2px">Uncheck topics you want to leave out of this quiz</div>
-              </div>
-              <div style="display:flex;gap:6px">
-                <button type="button" class="btn btn-sm" onclick="topicChecksAll(true)">All</button>
-                <button type="button" class="btn btn-sm" onclick="topicChecksAll(false)">None</button>
+
+          <div class="card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>Basic Info</div>
+            <div class="fgrid" style="margin-bottom:10px">
+              <div class="fg"><label>Quiz Title *</label><input type="text" id="c-title" placeholder="e.g. Week 1 Maths Exam" oninput="updateQuizSummary()"></div>
+              <div class="fg"><label>Exam Code *</label><input type="text" id="c-code" placeholder="e.g. MATH7A-W1" style="font-family:var(--mono)" oninput="updateQuizSummary()"></div>
+            </div>
+            <div class="fgrid c3">
+              <div class="fg"><label>Class *</label><select id="c-class" onchange="onClassChange();updateQuizSummary()"><option value="">— Select —</option></select></div>
+              <div class="fg" id="c-week-wrap"><label>Week *</label><select id="c-week" onchange="onWeekChange()" disabled><option value="">— Select —</option></select></div>
+              <div class="fg" id="overall-duration-row"><label>Duration (min)</label><input type="number" id="c-dur" value="30" min="5" max="180"></div>
+            </div>
+            <div class="hidden" id="section-timer-block" style="margin-top:12px">
+              <div class="ct" style="margin-bottom:8px">Section Timer <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— Subject-Sectioned / Subject-Adaptive only</span><span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Set the "Order" for each subject in Content to control which comes first. When using a per-subject timer, also set each subject's own duration.</span></span></div>
+              <div class="fg" style="margin-bottom:10px;max-width:280px">
+                <label>Timer Mode</label>
+                <select id="c-timer-mode" onchange="updateDurationVisibility()">
+                  <option value="overall">One overall timer for the whole exam</option>
+                  <option value="per_subject">Separate timer per subject</option>
+                </select>
               </div>
             </div>
-            <div id="topic-checks-list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto"></div>
-            <div id="topic-checks-summary" style="font-size:11px;color:var(--text2);margin-top:8px"></div>
-          </div>
-          <div id="week-mode-row" style="display:none;margin-top:10px">
-            <div class="tr-row">
-              <div><div class="tl">Cumulative weeks</div><div class="td" id="week-mode-desc">Include questions from all weeks up to and including selected week</div></div>
-              <div class="tog on" id="tog-week-mode" onclick="toggleWeekMode()"></div>
+            <div class="fgrid" style="margin-top:10px">
+              <div class="fg hidden" id="c-topics-basicinfo"><label>Topics</label><div class="td" style="font-size:11.5px;margin-top:6px;color:var(--text2)">Pick a class &amp; week, then choose which topics to include or exclude from the adaptive pool, below.</div></div>
+              <div class="fg hidden" id="c-archive-wrap"><label>Archive *</label><select id="c-archive" onchange="onArchiveBankChange()"><option value="">— Select an archive —</option></select></div>
             </div>
-            <!-- v5.3 RESTORED: Exclude specific weeks (only when cumulative is ON) -->
-            <div id="excluded-weeks-block" style="display:none;margin-top:12px;padding:12px;background:var(--surface2);border-radius:8px">
+            <div id="topic-checks-block" style="display:none;margin-top:10px;padding:12px;background:var(--surface2);border-radius:8px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
                 <div>
-                  <div class="tl" style="font-size:13px">Include / exclude weeks</div>
-                  <div class="td" id="excl-weeks-desc" style="font-size:11.5px;margin-top:2px">Uncheck weeks you want to skip (e.g. holidays)</div>
+                  <div class="tl" style="font-size:13px">Include / exclude topics</div>
+                  <div class="td" style="font-size:11.5px;margin-top:2px">Uncheck topics you want to leave out of this quiz</div>
                 </div>
                 <div style="display:flex;gap:6px">
-                  <button type="button" class="btn btn-sm" onclick="exclWeeksAll(true)">All</button>
-                  <button type="button" class="btn btn-sm" onclick="exclWeeksAll(false)">None</button>
+                  <button type="button" class="btn btn-sm" onclick="topicChecksAll(true)">All</button>
+                  <button type="button" class="btn btn-sm" onclick="topicChecksAll(false)">None</button>
                 </div>
               </div>
-              <div id="excluded-weeks-list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto"></div>
-              <div id="excl-weeks-summary" style="font-size:11px;color:var(--text2);margin-top:8px"></div>
+              <div id="topic-checks-list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto"></div>
+              <div id="topic-checks-summary" style="font-size:11px;color:var(--text2);margin-top:8px"></div>
+            </div>
+            <div id="week-mode-row" style="display:none;margin-top:10px">
+              <div class="tr-row">
+                <div><div class="tl">Cumulative weeks</div><div class="td" id="week-mode-desc">Include questions from all weeks up to and including selected week</div></div>
+                <div class="tog on" id="tog-week-mode" onclick="toggleWeekMode()"></div>
+              </div>
+              <div id="excluded-weeks-block" style="display:none;margin-top:12px;padding:12px;background:var(--surface2);border-radius:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+                  <div>
+                    <div class="tl" style="font-size:13px">Include / exclude weeks</div>
+                    <div class="td" id="excl-weeks-desc" style="font-size:11.5px;margin-top:2px">Uncheck weeks you want to skip (e.g. holidays)</div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button type="button" class="btn btn-sm" onclick="exclWeeksAll(true)">All</button>
+                    <button type="button" class="btn btn-sm" onclick="exclWeeksAll(false)">None</button>
+                  </div>
+                </div>
+                <div id="excluded-weeks-list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto"></div>
+                <div id="excl-weeks-summary" style="font-size:11px;color:var(--text2);margin-top:8px"></div>
+              </div>
             </div>
           </div>
-        </div>
         </div>
 
-        <div class="cq-group">
-          <div class="cq-group-head"><span class="cq-group-num">2</span><div><div class="cq-group-title">Schedule &amp; Rules</div><div class="cq-group-desc">When it opens, and what students can and can't do</div></div></div>
-        <div class="card">
-          <div class="ct"><span class="cq-ico">📅</span>Schedule</div>
-          <div class="fgrid">
-            <div class="fg"><label>Start Time *</label><input type="datetime-local" id="c-start" oninput="updateQuizSummary()"></div>
-            <div class="fg"><label>End / Deadline *</label><input type="datetime-local" id="c-end" oninput="updateQuizSummary()"></div>
+        <!-- STEP 2: CONTENT -->
+        <div class="cq-step-panel" id="cq-step-2">
+          <div class="cq-empty-state" id="cq-content-empty">
+            <div class="cq-empty-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div class="cq-empty-title" id="cq-empty-title">Select a Class &amp; Week first</div>
+            <div class="cq-empty-desc" id="cq-empty-desc">Choose a Class and Week (or an Archive) in Step 1 so we can load available subjects, topics, and comprehension passages.</div>
+            <button type="button" class="btn btn-p" onclick="cqGoStep(1)">← Go to Step 1: Setup</button>
           </div>
-        </div>
-        <div class="card">
-          <div class="ct"><span class="cq-ico">⚙️</span>Options</div>
-          <div class="tr-row">
-            <div><div class="tl">AI Face Detection Proctoring</div><div class="td">Camera-based absence and multi-person detection</div></div>
-            <div class="tog on" id="tog-face" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Mic Proctoring</div><div class="td">Warns a student if sustained talking is picked up; a strike only if it keeps happening after the warning</div></div>
-            <div class="tog" id="tog-mic" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="div" style="margin:10px 0"></div>
-          <div class="ct" style="margin-bottom:8px">Examination Tools</div>
-          <div class="tr-row">
-            <div><div class="tl">Basic Calculator</div><div class="td">+ − × ÷, percentage, square root, memory</div></div>
-            <div class="tog" id="tog-tool-calc" onclick="this.classList.toggle('on');onToolCalcChange()"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Scientific Calculator</div><div class="td">Adds sin/cos/tan, log, powers — requires Basic Calculator above</div></div>
-            <div class="tog" id="tog-tool-sci" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Rough-Work Pad</div><div class="td">A blank canvas students can sketch/erase on during the exam</div></div>
-            <div class="tog" id="tog-tool-rough" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Periodic Table</div><div class="td">Interactive periodic table — for Chemistry exams</div></div>
-            <div class="tog" id="tog-tool-periodic" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Formula Sheet</div><div class="td">Attach a PDF students can open without leaving the exam</div></div>
-            <div class="tog" id="tog-tool-formula" onclick="this.classList.toggle('on');onToolFormulaChange()"></div>
-          </div>
-          <div class="fg hidden" id="formula-sheet-upload-wrap" style="margin-top:4px">
-            <label>Formula Sheet</label>
-            <select id="c-formula-sheet-select"><option value="">— Select a formula sheet —</option></select>
-            <div style="margin-top:8px">
-              <button type="button" class="btn btn-sm" onclick="toggleFormulaSheetUpload()">+ Upload New Formula Sheet</button>
-            </div>
-            <div class="hidden" id="formula-sheet-new-wrap" style="margin-top:8px;gap:8px;flex-wrap:wrap;align-items:center">
-              <input type="text" id="c-formula-sheet-title" placeholder="e.g. JSS2 Mathematics Formula Sheet" style="flex:1;min-width:160px">
-              <input type="file" id="c-formula-sheet-file" accept="application/pdf">
-              <button type="button" class="btn btn-sm" onclick="uploadNewFormulaSheet()">Upload</button>
-            </div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Show Correct Answers After Exam</div><div class="td">Students can review their answers once submitted</div></div>
-            <div class="tog" id="tog-ans" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Allow Retakes</div><div class="td">Students can retake this quiz; all attempts are recorded</div></div>
-            <div class="tog" id="tog-retakes" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-            <div><div class="tl">Enable Read-Aloud (TTS)</div><div class="td">Show text-to-speech accessibility panel on the exam page</div></div>
-            <div class="tog" id="tog-tts" onclick="this.classList.toggle('on')"></div>
-          </div>
-          <div class="tr-row">
-  <div>
-    <div class="tl">Maximum Violations (Strikes)</div>
-    <div class="td">How many violations before auto-submit. Default is 3.</div>
-  </div>
-  <input type="number" id="c-max-violations" value="3" min="1" max="10"
-    style="width:56px;text-align:center;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-sm);padding:5px 7px;color:var(--text);font-family:var(--mono);font-size:14px;font-weight:600;outline:none">
-</div>
-        </div>
-        </div>
 
-        <div class="cq-group">
-          <div class="cq-group-head"><span class="cq-group-num">3</span><div><div class="cq-group-title">Content</div><div class="cq-group-desc">Adaptive settings, or how many questions come from where</div></div></div>
-        <div class="card hidden" id="adaptive-card">
-          <div class="ct"><span class="cq-ico">🧠</span>Adaptive Difficulty Settings <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— Mode is set up above, in Quiz Type</span></div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px">
-            <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="easy" checked><span>Easy</span></label>
-            <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="medium" checked><span>Medium</span></label>
-            <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="hard" checked><span>Hard</span></label>
-            <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Only questions explicitly tagged Easy/Medium/Hard are eligible — untagged questions are excluded from adaptive quizzes.</span></span>
+          <div class="card hidden" id="adaptive-card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Adaptive Difficulty Settings <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— Mode is set in Step 1</span></div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px">
+              <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="easy" checked><span>Easy</span></label>
+              <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="medium" checked><span>Medium</span></label>
+              <label class="type-chk-label"><input type="checkbox" class="diff-chk" value="hard" checked><span>Hard</span></label>
+              <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Only questions explicitly tagged Easy/Medium/Hard are eligible — untagged questions are excluded from adaptive quizzes.</span></span>
+            </div>
+            <div class="fgrid">
+              <div class="fg"><label>Points — Easy</label><input type="number" id="ad-pts-easy" value="1" min="1" oninput="updateAdaptiveMax()"></div>
+              <div class="fg"><label>Points — Medium</label><input type="number" id="ad-pts-medium" value="2" min="1" oninput="updateAdaptiveMax()"></div>
+              <div class="fg"><label>Points — Hard</label><input type="number" id="ad-pts-hard" value="3" min="1" oninput="updateAdaptiveMax()"></div>
+              <div class="fg"><label id="ad-question-cap-label">Question Cap</label><input type="number" id="ad-question-cap" value="20" min="1" title="Stops the exam once this many questions have been asked" oninput="updateAdaptiveMax()" onchange="onAdaptiveModeChange()"></div>
+              <div class="fg" id="ad-threshold-row"><label>Promotion Threshold %</label><input type="number" id="ad-threshold" value="50" min="1" max="100" title="Score above this to get harder questions in the next subject"></div>
+              <div class="fg"><label>Max Possible Points <span style="font-weight:400;color:var(--text3);text-transform:none">— auto-calculated</span></label><strong id="ad-max-display" style="display:block;font-family:var(--mono);font-size:16px;padding:6px 0">100</strong></div>
+              <div class="fg"><label>Report Score Over <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Optional. Display-only — rescales the result shown to students/teachers (e.g. as if the quiz were out of 100), without changing how it's actually scored.</span></span></label>
+                <select id="ad-report-base" onchange="updateAdaptiveMax()">
+                  <option value="">Actual (no rescale)</option>
+                  <option value="100">100</option>
+                  <option value="200">200</option>
+                  <option value="300">300</option>
+                  <option value="400">400</option>
+                </select>
+                <div id="ad-report-base-preview" style="font-size:11px;color:var(--text2);margin-top:4px"></div>
+              </div>
+            </div>
           </div>
-          <div class="fgrid">
-            <div class="fg"><label>Points — Easy</label><input type="number" id="ad-pts-easy" value="1" min="1" oninput="updateAdaptiveMax()"></div>
-            <div class="fg"><label>Points — Medium</label><input type="number" id="ad-pts-medium" value="2" min="1" oninput="updateAdaptiveMax()"></div>
-            <div class="fg"><label>Points — Hard</label><input type="number" id="ad-pts-hard" value="3" min="1" oninput="updateAdaptiveMax()"></div>
-            <div class="fg"><label id="ad-question-cap-label">Question Cap</label><input type="number" id="ad-question-cap" value="20" min="1" title="Stops the exam once this many questions have been asked" oninput="updateAdaptiveMax()" onchange="onAdaptiveModeChange()"></div>
-            <div class="fg" id="ad-threshold-row"><label>Promotion Threshold %</label><input type="number" id="ad-threshold" value="50" min="1" max="100" title="Score above this to get harder questions in the next subject"></div>
-            <div class="fg"><label>Max Possible Points <span style="font-weight:400;color:var(--text3);text-transform:none">— auto-calculated</span></label><strong id="ad-max-display" style="display:block;font-family:var(--mono);font-size:16px;padding:6px 0">100</strong></div>
-            <div class="fg"><label>Report Score Over <span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Optional. Display-only — rescales the result shown to students/teachers (e.g. as if the quiz were out of 100), without changing how it's actually scored.</span></span></label>
-              <select id="ad-report-base" onchange="updateAdaptiveMax()">
-                <option value="">Actual (no rescale)</option>
-                <option value="100">100</option>
-                <option value="200">200</option>
-                <option value="300">300</option>
-                <option value="400">400</option>
+
+          <div class="card hidden" id="subj-card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>Question Type Filter</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="MCQ" checked onchange="onTypeChange()"><span>Multiple Choice</span></label>
+              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="TF"  checked onchange="onTypeChange()"><span>True / False</span></label>
+              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="SHORT" checked onchange="onTypeChange()"><span>Short Answer</span></label>
+            </div>
+            <div class="div" style="margin:0 0 12px"></div>
+            <div class="ct" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <span><span id="alloc-header-label">Question Allocation</span> <span id="type-hint" style="color:var(--warn);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px"></span></span>
+              <span id="alloc-bulk-actions" style="display:none;gap:6px">
+                <button type="button" class="btn btn-sm" onclick="setAllTopicCounts(0)">Clear All</button>
+                <button type="button" class="btn btn-sm" onclick="setAllTopicCounts('suggested')">Reset Suggested</button>
+              </span>
+            </div>
+            <div id="subj-list"><p style="color:var(--text2);font-size:13px;padding:12px 0">Select a week to see available questions.</p></div>
+            <div class="div"></div>
+            <div class="fx" style="justify-content:flex-end">
+              <span style="color:var(--text2);font-size:12px">Total questions:</span>
+              <strong id="tot-q" style="font-family:var(--mono);margin-left:5px">0</strong>
+            </div>
+          </div>
+
+          <div class="card hidden" id="passage-card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Comprehension Passages (Optional)<span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Bundle a passage and all its linked questions into this quiz.</span></span></div>
+            <div class="fg" style="margin-bottom:10px">
+              <label>Available Passages</label>
+              <select id="passage-select" onchange="onPassageSelect()" disabled>
+                <option value="">— Select class & week first —</option>
               </select>
-              <div id="ad-report-base-preview" style="font-size:11px;color:var(--text2);margin-top:4px"></div>
+            </div>
+            <div id="passage-preview" class="passage-preview" style="display:none">
+              <div style="font-weight:600;font-size:12.5px;margin-bottom:4px" id="passage-title"></div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:6px;line-height:1.4;max-height:60px;overflow:hidden" id="passage-preview-text"></div>
+              <div style="font-size:12px;color:var(--accent-text);font-weight:500">Includes <strong id="passage-qcount">0</strong> linked questions</div>
             </div>
           </div>
         </div>
-        <div class="card hidden" id="subj-card">
-          <div class="ct"><span class="cq-ico">🧩</span>Question Type Filter</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-            <label class="type-chk-label"><input type="checkbox" class="type-chk" value="MCQ" checked onchange="onTypeChange()"><span>Multiple Choice</span></label>
-            <label class="type-chk-label"><input type="checkbox" class="type-chk" value="TF"  checked onchange="onTypeChange()"><span>True / False</span></label>
-            <label class="type-chk-label"><input type="checkbox" class="type-chk" value="SHORT" checked onchange="onTypeChange()"><span>Short Answer</span></label>
+
+        <!-- STEP 3: RULES & TOOLS -->
+        <div class="cq-step-panel" id="cq-step-3">
+          <div class="card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Schedule</div>
+            <div class="fgrid">
+              <div class="fg"><label>Start Time *</label><input type="datetime-local" id="c-start" oninput="updateQuizSummary()"></div>
+              <div class="fg"><label>End / Deadline *</label><input type="datetime-local" id="c-end" oninput="updateQuizSummary()"></div>
+            </div>
           </div>
-          <div class="div" style="margin:0 0 12px"></div>
-          <div class="ct" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span><span id="alloc-header-label">Question Allocation</span> <span id="type-hint" style="color:var(--warn);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px"></span></span>
-            <span id="alloc-bulk-actions" style="display:none;gap:6px">
-              <button type="button" class="btn btn-sm" onclick="setAllTopicCounts(0)">Clear All</button>
-              <button type="button" class="btn btn-sm" onclick="setAllTopicCounts('suggested')">Reset Suggested</button>
-            </span>
+
+          <div class="card">
+            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Proctoring, Rules &amp; Examination Tools</div>
+            <div class="cq-tog-grid">
+              <div class="cq-tog-tile">
+                <div><div class="tl">AI Face Detection</div><div class="td">Camera absence &amp; multi-person check</div></div>
+                <div class="tog on" id="tog-face" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Mic Proctoring</div><div class="td">Warns on sustained talking; strikes if repeated</div></div>
+                <div class="tog" id="tog-mic" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Basic Calculator</div><div class="td">+ − × ÷, percentage, sqrt, memory</div></div>
+                <div class="tog" id="tog-tool-calc" onclick="this.classList.toggle('on');onToolCalcChange();updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Scientific Calculator</div><div class="td">sin/cos/tan, log, powers (needs Basic)</div></div>
+                <div class="tog" id="tog-tool-sci" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Rough-Work Pad</div><div class="td">Blank sketch/erase canvas during exam</div></div>
+                <div class="tog" id="tog-tool-rough" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Periodic Table</div><div class="td">Interactive table for Chemistry exams</div></div>
+                <div class="tog" id="tog-tool-periodic" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Show Correct Answers</div><div class="td">Students can review answers after submit</div></div>
+                <div class="tog" id="tog-ans" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Allow Retakes</div><div class="td">Students can retake; all attempts recorded</div></div>
+                <div class="tog" id="tog-retakes" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Enable Read-Aloud (TTS)</div><div class="td">Text-to-speech accessibility panel</div></div>
+                <div class="tog" id="tog-tts" onclick="this.classList.toggle('on');updateQuizSummary()"></div>
+              </div>
+              <div class="cq-tog-tile">
+                <div><div class="tl">Maximum Violations</div><div class="td">Strikes before auto-submit (default 3)</div></div>
+                <input type="number" id="c-max-violations" value="3" min="1" max="10"
+                  style="width:56px;text-align:center;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-sm);padding:5px 7px;color:var(--text);font-family:var(--mono);font-size:14px;font-weight:600;outline:none;flex-shrink:0">
+              </div>
+              <div class="cq-tog-tile cq-tog-tile-full">
+                <div><div class="tl">Formula Sheet</div><div class="td">Attach a PDF students can open without leaving the exam</div></div>
+                <div class="tog" id="tog-tool-formula" onclick="this.classList.toggle('on');onToolFormulaChange();updateQuizSummary()"></div>
+              </div>
+              <div class="fg hidden" id="formula-sheet-upload-wrap">
+                <label>Formula Sheet</label>
+                <select id="c-formula-sheet-select"><option value="">— Select a formula sheet —</option></select>
+                <div style="margin-top:8px">
+                  <button type="button" class="btn btn-sm" onclick="toggleFormulaSheetUpload()">+ Upload New Formula Sheet</button>
+                </div>
+                <div class="hidden" id="formula-sheet-new-wrap" style="margin-top:8px;gap:8px;flex-wrap:wrap;align-items:center">
+                  <input type="text" id="c-formula-sheet-title" placeholder="e.g. JSS2 Mathematics Formula Sheet" style="flex:1;min-width:160px">
+                  <input type="file" id="c-formula-sheet-file" accept="application/pdf">
+                  <button type="button" class="btn btn-sm" onclick="uploadNewFormulaSheet()">Upload</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="subj-list"><p style="color:var(--text2);font-size:13px;padding:12px 0">Select a week to see available questions.</p></div>
-          <div class="div"></div>
-          <div class="fx" style="justify-content:flex-end">
-            <span style="color:var(--text2);font-size:12px">Total questions:</span>
-            <strong id="tot-q" style="font-family:var(--mono);margin-left:5px">0</strong>
-          </div>
-        </div>
-        <div class="card hidden" id="passage-card">
-          <div class="ct"><span class="cq-ico">📖</span>Comprehension Passages (Optional)<span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop">Bundle a passage and all its linked questions into this quiz.</span></span></div>
-          <div class="fg" style="margin-bottom:10px">
-            <label>Available Passages</label>
-            <select id="passage-select" onchange="onPassageSelect()" disabled>
-              <option value="">— Select class & week first —</option>
-            </select>
-          </div>
-          <div id="passage-preview" class="passage-preview" style="display:none">
-            <div style="font-weight:600;font-size:12.5px;margin-bottom:4px" id="passage-title"></div>
-            <div style="font-size:12px;color:var(--text2);margin-bottom:6px;line-height:1.4;max-height:60px;overflow:hidden" id="passage-preview-text"></div>
-            <div style="font-size:12px;color:var(--accent-text);font-weight:500">Includes <strong id="passage-qcount">0</strong> linked questions</div>
-          </div>
-        </div>
         </div>
 
-        <div class="cq-group">
-          <div class="cq-group-head"><span class="cq-group-num">4</span><div><div class="cq-group-title">Extras</div><div class="cq-group-desc">Optional — instructions for students and a custom grading scale</div></div></div>
-        <div class="card cq-collapsible" id="instruction-card">
-          <div class="ct" onclick="toggleCqSection(this)"><span class="cq-ico">📝</span>Exam Instructions <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— optional</span><span class="cq-chevron">▾</span></div>
-          <div class="cq-collapsible-body">
-          <div class="fg">
-            <label style="display:block;color:var(--text2);font-size:12px;line-height:1.5;margin-bottom:6px">Shown to students on the pre-exam screen before they begin. Leave blank if not needed.</label>
-            <textarea id="c-instruction" rows="3" placeholder="E.g. This exam covers Weeks 1–5. No calculator allowed. Read all questions carefully before answering." style="width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-sm);padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;resize:vertical;outline:none;line-height:1.5;transition:border-color .15s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor=''"></textarea>
+        <!-- STEP 4: REVIEW -->
+        <div class="cq-step-panel" id="cq-step-4">
+          <div class="card cq-collapsible open" id="instruction-card">
+            <div class="ct" onclick="toggleCqSection(this)"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Exam Instructions <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— optional</span><span class="cq-chevron">▾</span></div>
+            <div class="cq-collapsible-body">
+              <div class="fg">
+                <label style="display:block;color:var(--text2);font-size:12px;line-height:1.5;margin-bottom:6px">Shown to students on the pre-exam screen before they begin. Leave blank if not needed.</label>
+                <textarea id="c-instruction" rows="3" placeholder="E.g. This exam covers Weeks 1–5. No calculator allowed. Read all questions carefully before answering." style="width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-sm);padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;resize:vertical;outline:none;line-height:1.5;transition:border-color .15s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor=''"></textarea>
+              </div>
+            </div>
           </div>
+
+          <div class="card cq-collapsible open" id="rubric-card">
+            <div class="ct" onclick="toggleCqSection(this)"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Grading Rubric <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— define score ranges and comments</span><span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop" style="text-transform:none">Set percentage ranges and labels for student results.</span></span><span class="cq-chevron">▾</span></div>
+            <div class="cq-collapsible-body">
+              <div id="rubric-ranges"></div>
+              <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn btn-sm" onclick="addRubricRange()">+ Add Range</button>
+                <button class="btn btn-sm" onclick="resetRubricRanges()">↺ Reset to Default</button>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:var(--surface2);border-radius:var(--r-sm);font-size:11.5px;color:var(--text2);line-height:1.7">
+                <strong>Example:</strong> 80–100 = "Excellent" / Pass &nbsp;·&nbsp; 50–79 = "Very Good" / Pass &nbsp;·&nbsp; 0–49 = "Needs Improvement" / Review
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="card cq-collapsible" id="rubric-card">
-          <div class="ct" onclick="toggleCqSection(this)"><span class="cq-ico">📊</span>Grading Rubric <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px">— define score ranges and comments</span><span class="itip"><button type="button" class="itip-btn" onclick="toggleTip(this,event)">i</button><span class="itip-pop" style="text-transform:none">Set percentage ranges and labels for student results.</span></span><span class="cq-chevron">▾</span></div>
-          <div class="cq-collapsible-body">
-          <div id="rubric-ranges"></div>
-          <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">
-            <button class="btn btn-sm" onclick="addRubricRange()">+ Add Range</button>
-            <button class="btn btn-sm" onclick="resetRubricRanges()">↺ Reset to Default</button>
-          </div>
-          <div style="margin-top:12px;padding:10px 12px;background:var(--surface2);border-radius:var(--r-sm);font-size:11.5px;color:var(--text2);line-height:1.7">
-            <strong>Example:</strong> 80–100 = "Excellent" / Pass &nbsp;·&nbsp; 50–79 = "Very Good" / Pass &nbsp;·&nbsp; 0–49 = "Needs Improvement" / Review
-          </div>
-          </div>
-        </div>
         </div>
 
-        <div class="cq-actions" style="display:flex;justify-content:flex-end;gap:7px;margin-top:5px;flex-wrap:wrap">
-          <button class="btn" onclick="resetCreate()">Reset</button>
-          <button class="btn btn-p" onclick="doCreate()">Create Quiz →</button>
+        <div class="cq-mobile-actions" id="cq-mobile-actions">
+          <button type="button" class="btn hidden" id="cq-mob-back-btn" onclick="cqPrevStep()">← Back</button>
+          <div style="display:flex;gap:7px;margin-left:auto;flex-wrap:wrap">
+            <button type="button" class="btn" onclick="resetCreate()">Reset</button>
+            <button type="button" class="btn" id="cq-mob-quick-create-btn" onclick="doCreate()">Create Quiz</button>
+            <button type="button" class="btn btn-p" id="cq-mob-next-btn" onclick="cqNextStep()">Next: Content →</button>
+          </div>
         </div>
         </div>
 
@@ -1145,6 +1237,15 @@ body.dark .tb-badge { background: rgba(35,209,139,.1); border-color: rgba(35,209
           <div class="cq-summary-row"><span>Questions</span><strong id="sum-count">—</strong></div>
           <div class="cq-summary-row"><span>Opens</span><strong id="sum-start">—</strong></div>
           <div class="cq-summary-row"><span>Closes</span><strong id="sum-end">—</strong></div>
+          <div class="cq-summary-pills" id="sum-pills"></div>
+          <div class="cq-summary-actions">
+            <button type="button" class="btn btn-p" id="cq-next-btn" onclick="cqNextStep()">Next: Content →</button>
+            <button type="button" class="btn" id="cq-quick-create-btn" onclick="doCreate()">Create Quiz</button>
+            <div class="cq-summary-subactions">
+              <button type="button" class="btn hidden" id="cq-back-btn" onclick="cqPrevStep()">← Back</button>
+              <button type="button" class="btn" onclick="resetCreate()">Reset</button>
+            </div>
+          </div>
         </div>
 
         </div>
@@ -1975,6 +2076,8 @@ DASH.ready.then(function(cfg){ SUPERADMIN_EMAIL = cfg.superadminEmail || ''; });
 DASH.ready.then(function(cfg){
   var opt=document.getElementById('qs-opt-edurena');
   if (opt && !cfg.edurenaBankEnabled) opt.remove();
+  var pill=document.getElementById('qs-pill-edurena');
+  if (pill && !cfg.edurenaBankEnabled) pill.remove();
 });
 
 /* ── Mobile sidebar ── */
@@ -2191,6 +2294,9 @@ function nav(name, el) {
   setText('tb-sub', '');
   setText('mob-title', label);
   setText('mob-sub', '');
+
+  var tbCreate = document.getElementById('tb-create-btn');
+  if (tbCreate) tbCreate.style.display = (name === 'create') ? 'none' : '';
 
   if (name === 'create')  loadCreateTab();
   else if (name === 'profile') populateProfile();
@@ -3076,8 +3182,96 @@ function updateTopicsBasicInfoVisibility(){
   var el = document.getElementById('c-topics-basicinfo');
   if (el) el.classList.toggle('hidden', t !== 'adaptive');
 }
+var _cqStep = 1;
+var _CQ_STEP_NEXT_LABELS = {
+  1: 'Next: Content →',
+  2: 'Next: Rules & Tools →',
+  3: 'Next: Review →',
+  4: 'Create Quiz →'
+};
+
+function cqGoStep(step) {
+  step = Math.max(1, Math.min(4, parseInt(step, 10) || 1));
+  _cqStep = step;
+  document.querySelectorAll('#cq-stepper .cq-step-pill').forEach(function(btn) {
+    btn.classList.toggle('active', parseInt(btn.getAttribute('data-step'), 10) === step);
+  });
+  for (var i = 1; i <= 4; i++) {
+    var panel = document.getElementById('cq-step-' + i);
+    if (panel) panel.classList.toggle('active', i === step);
+  }
+  var nextLbl = _CQ_STEP_NEXT_LABELS[step] || 'Create Quiz →';
+  ['cq-next-btn', 'cq-mob-next-btn'].forEach(function(id) {
+    var b = document.getElementById(id);
+    if (b) b.textContent = nextLbl;
+  });
+  ['cq-back-btn', 'cq-mob-back-btn'].forEach(function(id) {
+    var b = document.getElementById(id);
+    if (b) b.classList.toggle('hidden', step === 1);
+  });
+  ['cq-quick-create-btn', 'cq-mob-quick-create-btn'].forEach(function(id) {
+    var b = document.getElementById(id);
+    if (b) b.classList.toggle('hidden', step === 4);
+  });
+  if (step === 2) updateContentEmptyState();
+  var main = document.querySelector('.main');
+  if (main) main.scrollTop = 0;
+}
+
+function cqNextStep() {
+  if (_cqStep < 4) cqGoStep(_cqStep + 1);
+  else doCreate();
+}
+
+function cqPrevStep() {
+  if (_cqStep > 1) cqGoStep(_cqStep - 1);
+}
+
+function selectQuizTypeCard(type) {
+  var sel = document.getElementById('c-quiz-type');
+  if (sel) sel.value = type;
+  document.querySelectorAll('#cq-type-cards .cq-type-card').forEach(function(c) {
+    c.classList.toggle('active', c.getAttribute('data-type') === type);
+  });
+  onQuizTypeChange();
+}
+
+function selectQuestionSourcePill(src) {
+  var sel = document.getElementById('c-question-source');
+  if (sel) sel.value = src;
+  document.querySelectorAll('#cq-source-pills .cq-seg-pill').forEach(function(p) {
+    p.classList.toggle('active', p.getAttribute('data-source') === src);
+  });
+  onQuestionSourceChange();
+}
+
+function updateContentEmptyState() {
+  var empty = document.getElementById('cq-content-empty');
+  if (!empty) return;
+  var src = (document.getElementById('c-question-source') || {}).value || 'school';
+  var cid = (document.getElementById('c-class') || {}).value || '';
+  var wk  = (document.getElementById('c-week') || {}).value || '';
+  var aid = (document.getElementById('c-archive') || {}).value || '';
+  var needsSource = (src === 'school' && (!cid || !wk)) || (src === 'archived' && !aid);
+  empty.classList.toggle('hidden', !needsSource);
+  if (needsSource) {
+    var titleEl = document.getElementById('cq-empty-title');
+    var descEl  = document.getElementById('cq-empty-desc');
+    if (src === 'archived') {
+      if (titleEl) titleEl.textContent = 'Select an Archive first';
+      if (descEl)  descEl.textContent  = 'Choose an Archive in Step 1 so we can load its available subjects and questions.';
+    } else {
+      if (titleEl) titleEl.textContent = 'Select a Class & Week first';
+      if (descEl)  descEl.textContent  = 'Choose a Class and Week in Step 1 so we can load available subjects, topics, and comprehension passages.';
+    }
+  }
+}
+
 function onQuizTypeChange(){
   var t = (document.getElementById('c-quiz-type')||{}).value || 'standard';
+  document.querySelectorAll('#cq-type-cards .cq-type-card').forEach(function(c) {
+    c.classList.toggle('active', c.getAttribute('data-type') === t);
+  });
   var desc = document.getElementById('c-type-desc');
   if (desc) desc.textContent = _QUIZ_TYPE_DESC[t] || '';
   var adaptiveCard = document.getElementById('adaptive-card');
@@ -3092,6 +3286,7 @@ function onQuizTypeChange(){
   // readiness) vs standard/jamb (count input) — re-fetch so the switch
   // takes effect immediately if a class/week was already picked.
   refreshSubjList();
+  updateContentEmptyState();
   updateQuizSummary();
 }
 function onAdaptiveModeChange(){
@@ -3170,7 +3365,8 @@ function onClassChange(){
     document.getElementById('subj-card').classList.add('hidden');
   }
   wk.innerHTML='<option value="">— Loading… —</option>'; wk.disabled=true;
-  if(!cid){ wk.innerHTML='<option value="">— Select —</option>'; return; }
+  if(!cid){ wk.innerHTML='<option value="">— Select —</option>'; updateContentEmptyState(); return; }
+  updateContentEmptyState();
   call('getAvailableWeeks',{classId:cid},function(weeks){ wk.innerHTML='<option value="">— Select week —</option>'; (weeks||[]).forEach(function(w){ var o=document.createElement('option'); o.value=w; o.textContent='Week '+w; wk.appendChild(o); }); wk.disabled=false; if(!(weeks||[]).length && src==='school') toast('error','No questions for this class yet.'); });
 }
 function getSelectedTypes(){ var checked=[]; document.querySelectorAll('.type-chk:checked').forEach(function(cb){ checked.push(cb.value); }); return checked; }
@@ -3222,12 +3418,15 @@ function updateExclWeeksSummary(){
   else { summary.innerHTML='<strong style="color:var(--warn)">Excluding:</strong> '+excl.map(function(w){return 'Week '+w;}).join(', '); }
 }
 function toggleWeekMode(){ var tog=document.getElementById('tog-week-mode'); if(tog) tog.classList.toggle('on'); var desc=document.getElementById('week-mode-desc'); var isCum=tog&&tog.classList.contains('on'); if(desc) desc.textContent=isCum?'Include questions from all weeks up to and including the selected week':'Only include questions from the selected week'; var exclBlk=document.getElementById('excluded-weeks-block'); if(exclBlk) exclBlk.style.display=isCum?'block':'none'; var cid=document.getElementById('c-class').value, wk=document.getElementById('c-week').value; if(cid&&wk) onWeekChange(); }
-function onWeekChange(){ var cid=document.getElementById('c-class').value, wk=document.getElementById('c-week').value, types=getSelectedTypes(), weekMode=getWeekMode(); document.getElementById('subj-card').classList.add('hidden'); document.getElementById('passage-card').classList.add('hidden'); var modeRow=document.getElementById('week-mode-row'); if(modeRow) modeRow.style.display=wk?'block':'none'; if(!cid||!wk) return; document.getElementById('subj-card').classList.remove('hidden'); if(S.role==='admin'||S.role==='superadmin') document.getElementById('passage-card').classList.remove('hidden'); document.getElementById('subj-list').innerHTML='<p style="color:var(--text2);font-size:13px;padding:12px 0;text-align:center">Loading…</p>'; var hint=document.getElementById('type-hint'); if(hint) hint.textContent=types.length<3?'(filtered: '+types.join(', ')+')':''; /* v5.3: rebuild excluded-weeks checkboxes for the new target week */ if(weekMode==='cumulative'){ renderExcludedWeeksUI(wk); var exclBlk=document.getElementById('excluded-weeks-block'); if(exclBlk) exclBlk.style.display='block'; } else { var exclBlk2=document.getElementById('excluded-weeks-block'); if(exclBlk2) exclBlk2.style.display='none'; } var excludedWeeks=getExcludedWeeks(); var excludedTopics=getExcludedTopics(); call('getSubjectsForWeek',{classId:cid,week:wk,questionTypes:types,weekMode:weekMode,excludedWeeks:excludedWeeks,excludedTopics:excludedTopics},function(subjs){ if(!subjs||!Object.keys(subjs).length){ document.getElementById('subj-list').innerHTML='<p style="color:var(--danger);font-size:13px;padding:12px 0">No questions found with selected filters.</p>'; setText('tot-q',0); return; } renderSubjAlloc(subjs,wk,weekMode); }); if(S.role==='admin'||S.role==='superadmin') loadAvailablePassages(cid,wk); loadTopicOptions(cid,wk,weekMode); }
+function onWeekChange(){ var cid=document.getElementById('c-class').value, wk=document.getElementById('c-week').value, types=getSelectedTypes(), weekMode=getWeekMode(); document.getElementById('subj-card').classList.add('hidden'); document.getElementById('passage-card').classList.add('hidden'); var modeRow=document.getElementById('week-mode-row'); if(modeRow) modeRow.style.display=wk?'block':'none'; updateContentEmptyState(); if(!cid||!wk) return; document.getElementById('subj-card').classList.remove('hidden'); if(S.role==='admin'||S.role==='superadmin') document.getElementById('passage-card').classList.remove('hidden'); document.getElementById('subj-list').innerHTML='<p style="color:var(--text2);font-size:13px;padding:12px 0;text-align:center">Loading…</p>'; var hint=document.getElementById('type-hint'); if(hint) hint.textContent=types.length<3?'(filtered: '+types.join(', ')+')':''; /* v5.3: rebuild excluded-weeks checkboxes for the new target week */ if(weekMode==='cumulative'){ renderExcludedWeeksUI(wk); var exclBlk=document.getElementById('excluded-weeks-block'); if(exclBlk) exclBlk.style.display='block'; } else { var exclBlk2=document.getElementById('excluded-weeks-block'); if(exclBlk2) exclBlk2.style.display='none'; } var excludedWeeks=getExcludedWeeks(); var excludedTopics=getExcludedTopics(); call('getSubjectsForWeek',{classId:cid,week:wk,questionTypes:types,weekMode:weekMode,excludedWeeks:excludedWeeks,excludedTopics:excludedTopics},function(subjs){ if(!subjs||!Object.keys(subjs).length){ document.getElementById('subj-list').innerHTML='<p style="color:var(--danger);font-size:13px;padding:12px 0">No questions found with selected filters.</p>'; setText('tot-q',0); return; } renderSubjAlloc(subjs,wk,weekMode); }); if(S.role==='admin'||S.role==='superadmin') loadAvailablePassages(cid,wk); loadTopicOptions(cid,wk,weekMode); }
 // Switches Basic Info between the school's own week-paced bank and the
 // Edurena Question Bank (organised by subject/topic/difficulty — no class
 // level and no week concept here).
 function onQuestionSourceChange(){
   var src=(document.getElementById('c-question-source')||{}).value||'school';
+  document.querySelectorAll('#cq-source-pills .cq-seg-pill').forEach(function(p){
+    p.classList.toggle('active', p.getAttribute('data-source')===src);
+  });
   var weekWrap=document.getElementById('c-week-wrap'); if(weekWrap) weekWrap.style.display=(src==='school')?'':'none';
   var archWrap=document.getElementById('c-archive-wrap'); if(archWrap) archWrap.classList.toggle('hidden',src!=='archived');
   document.getElementById('subj-card').classList.add('hidden');
@@ -3235,6 +3434,7 @@ function onQuestionSourceChange(){
   var tcb=document.getElementById('topic-checks-block'); if(tcb) tcb.style.display='none';
   if(src==='archived') populateArchiveDropdown();
   refreshSubjList();
+  updateContentEmptyState();
 }
 // Edurena Question Bank equivalent of onWeekChange() — same subj-list/topic
 // UI, fed by the whole shared bank instead of class-id+week. (The backend
@@ -3266,6 +3466,7 @@ function populateArchiveDropdown(){
 function onArchiveBankChange(){
   document.getElementById('passage-card').classList.add('hidden'); // archived batches aren't linked to passages
   var aid=(document.getElementById('c-archive')||{}).value||'';
+  updateContentEmptyState();
   if(!aid){ document.getElementById('subj-card').classList.add('hidden'); setText('tot-q',0); return; }
   document.getElementById('subj-card').classList.remove('hidden');
   document.getElementById('subj-list').innerHTML='<p style="color:var(--text2);font-size:13px;padding:12px 0;text-align:center">Loading…</p>';
@@ -3529,6 +3730,26 @@ function updateQuizSummary(){
   var fmt=function(val){ if(!val) return '—'; var d=new Date(val); return isNaN(d.getTime())?'—':d.toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'}); };
   setText('sum-start', fmt(v('c-start')));
   setText('sum-end', fmt(v('c-end')));
+  var pillsEl=g('sum-pills');
+  if(pillsEl){
+    var badges=[];
+    [
+      ['tog-face','Face AI'],
+      ['tog-mic','Mic AI'],
+      ['tog-tool-calc','Calculator'],
+      ['tog-tool-sci','Scientific'],
+      ['tog-tool-rough','Rough Work'],
+      ['tog-tool-periodic','Periodic Table'],
+      ['tog-tool-formula','Formula Sheet'],
+      ['tog-ans','Show Answers'],
+      ['tog-retakes','Retakes'],
+      ['tog-tts','Read-Aloud']
+    ].forEach(function(pair){
+      var el=g(pair[0]);
+      if(el && el.classList.contains('on')) badges.push('<span class="cq-summary-pill">'+pair[1]+'</span>');
+    });
+    pillsEl.innerHTML=badges.join('');
+  }
 }
 // Click-to-expand for the optional Extras cards (Exam Instructions, Grading
 // Rubric) — same collapsed-by-default idea as .itip, just at card level.
@@ -3706,6 +3927,15 @@ function resetCreate(){
   var tm=document.getElementById('c-timer-mode'); if(tm) tm.value='overall';
   updateSectionTimerVisibility();
   updateAdaptiveMax();
+  document.querySelectorAll('#cq-type-cards .cq-type-card').forEach(function(c){
+    c.classList.toggle('active', c.getAttribute('data-type')==='standard');
+  });
+  document.querySelectorAll('#cq-source-pills .cq-seg-pill').forEach(function(p){
+    p.classList.toggle('active', p.getAttribute('data-source')==='school');
+  });
+  updateContentEmptyState();
+  cqGoStep(1);
+  updateQuizSummary();
 }
 
 /* ── Grading Rubric ── */
