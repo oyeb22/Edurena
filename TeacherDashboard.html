@@ -393,16 +393,43 @@ body.dark .cq-seg-pill.active { background: var(--accent-bg); border-color: var(
 .cq-summary-actions .btn { width: 100%; justify-content: center; text-align: center; }
 .cq-summary-subactions { display: flex; gap: 7px; }
 .cq-summary-subactions .btn { flex: 1; }
-.cq-mobile-actions { display: none; }
+
+/* Mobile compact stepper, bottom bar & bottom sheet */
+.cq-mob-stepper { display: none; }
+.cq-mob-bar { display: none; }
+.cq-sheet-backdrop { display: none; }
+.cq-sheet-close { display: none; }
 
 @media (max-width: 900px) {
+  .cq-stepper { display: none; }
+  .cq-mob-stepper { display: block; margin-bottom: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+  .cq-mob-stepper-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .cq-mob-step-label { font-size: 12.5px; color: var(--text2); }
+  .cq-mob-step-label strong { color: var(--text); font-weight: 700; }
+  .cq-mob-dots { display: flex; align-items: center; gap: 6px; }
+  .cq-mob-dot { width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0; background: var(--surface3); cursor: pointer; transition: all .15s ease; }
+  .cq-mob-dot.active { width: 20px; background: var(--accent); }
+  .cq-mob-progress { height: 4px; width: 100%; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+  .cq-mob-progress-fill { height: 100%; width: 25%; background: var(--accent); border-radius: 999px; transition: width .2s ease; }
+
   .cq-layout { grid-template-columns: 1fr; }
-  .cq-summary { position: static; order: -1; }
-  .cq-summary-actions { display: none; }
-  .cq-mobile-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .cq-main { padding-bottom: 84px; }
+  .cq-summary { display: none; }
+  .cq-sheet-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 55; backdrop-filter: blur(2px); }
+  .cq-summary.sheet-open { display: block; position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; border-radius: 16px 16px 0 0; max-height: 82vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border2); border-bottom: none; box-shadow: 0 -10px 30px rgba(0,0,0,0.3); padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .cq-summary-head { display: flex; align-items: center; justify-content: space-between; }
+  .cq-sheet-close { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--border2); background: var(--surface2); color: var(--text2); font-size: 13px; cursor: pointer; }
+
+  .cq-mob-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--surface); border-top: 1px solid var(--border2); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,0.16); }
+  .cq-mob-sum-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border2); background: var(--surface2); color: var(--text); font-size: 12px; font-weight: 600; font-family: var(--font); cursor: pointer; white-space: nowrap; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; }
+  .cq-mob-bar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .cq-mob-bar-right .btn { min-height: 38px; padding: 7px 14px; }
 }
 @media (max-width: 720px) {
-  .cq-type-grid { grid-template-columns: 1fr; }
+  .cq-type-grid { grid-template-columns: 1fr 1fr; }
+  .cq-type-card:last-child { grid-column: 1 / -1; }
+  .cq-seg-bar { display: flex; width: 100%; }
+  .cq-seg-pill { flex: 1; text-align: center; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; }
   .cq-tog-grid { grid-template-columns: 1fr; }
 }
 
@@ -438,18 +465,69 @@ body.dark .cq-seg-pill.active { background: var(--accent-bg); border-color: var(
 .sinput { width: 62px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 5px; color: var(--text); font-family: var(--mono); font-size: 13px; outline: none; }
 .sinput:focus { border-color: var(--border2); }
 
-/* PER-TOPIC ALLOCATION */
-.subj-group { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 6px; }
-.subj-group:last-child { border-bottom: none; margin-bottom: 0; }
-.subj-hdr { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; }
-.subj-hdr .sn { font-weight: 600; }
-.subj-hdr .sa { font-weight: 500; }
-.ti { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 6px 16px; gap: 8px; }
-.ti .tn { font-size: 12px; color: var(--text); }
-.ti .ta { font-size: 10.5px; color: var(--text3); margin-top: 1px; }
-.ti-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.tdiff { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 5px 4px; color: var(--text); font-size: 11.5px; outline: none; }
+/* STEP 2 CONTENT TOOLBAR & PER-TOPIC ALLOCATION */
+.cq-content-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cq-type-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cq-type-pills .type-chk-label { padding: 5px 10px; border-radius: 999px; font-size: 11.5px; }
+.cq-type-pills .type-chk-label:has(input:checked) { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent-text); }
+body.dark .cq-type-pills .type-chk-label:has(input:checked) { color: var(--accent); }
+.cq-toolbar-right { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; min-width: 210px; }
+.cq-topic-search { flex: 1; max-width: 230px; min-width: 140px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 6px 10px; color: var(--text); font-size: 12px; font-family: var(--font); outline: none; transition: border-color .15s; }
+.cq-topic-search:focus { border-color: var(--accent); }
+.cq-toolbar-links { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.cq-link-btn { background: none; border: none; padding: 4px 6px; font-size: 11.5px; font-weight: 600; color: var(--text2); cursor: pointer; font-family: var(--font); border-radius: 6px; transition: color .15s, background .15s; }
+.cq-link-btn:hover { color: var(--text); background: var(--surface2); }
+
+.subj-group { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); margin-bottom: 10px; overflow: hidden; }
+.subj-group:last-child { margin-bottom: 0; }
+.subj-hdr { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; gap: 10px; cursor: pointer; user-select: none; flex-wrap: wrap; transition: background .15s; }
+.subj-hdr:hover { background: var(--surface3); }
+.subj-hdr-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+.subj-chevron { font-size: 11px; color: var(--text3); transition: transform .15s ease; flex-shrink: 0; display: inline-flex; align-items: center; }
+.subj-group.collapsed .subj-chevron { transform: rotate(-90deg); }
+.subj-hdr .sn { font-weight: 700; font-size: 13px; color: var(--text); }
+.subj-hdr .sa { font-weight: 500; font-size: 11px; color: var(--text2); margin-top: 1px; }
+.subj-sel-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-family: var(--mono); background: var(--accent-bg); color: var(--accent-text); border: 1px solid var(--accent-border); white-space: nowrap; }
+body.dark .subj-sel-pill { color: var(--accent); }
+.subj-sel-pill.is-zero { background: var(--surface); color: var(--text3); border-color: var(--border); font-weight: 600; }
+.subj-hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.subj-mode-switch { display: inline-flex; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+.subj-mode-btn { border: none; background: transparent; color: var(--text2); font-size: 11px; font-weight: 600; font-family: var(--font); padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.subj-mode-btn.active { background: var(--accent); color: #fff; }
+body.dark .subj-mode-btn.active { color: #0d1117; }
+.subj-body { padding: 0 14px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+.subj-group.collapsed .subj-body { display: none; }
+
+.subj-simple-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0 2px; }
+.subj-simple-info { display: flex; flex-direction: column; gap: 2px; }
+.subj-simple-info strong { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.subj-simple-info span { font-size: 11px; color: var(--text2); }
+
+.ti-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 10px; }
+@media (max-width: 640px) {
+  .ti-grid { grid-template-columns: 1fr; }
+  .cq-toolbar-right { width: 100%; justify-content: space-between; }
+  .cq-topic-search { max-width: none; }
+}
+.ti { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 11px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.ti.ti-hidden { display: none; }
+.ti .tn { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.ti-diffs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.cq-diff-pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; font-family: var(--mono); }
+.cq-diff-pill.is-e { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.cq-diff-pill.is-m { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.cq-diff-pill.is-h { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.ti-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.tdiff { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 5px 6px; color: var(--text); font-size: 11.5px; outline: none; min-width: 78px; }
 .tdiff:focus { border-color: var(--border2); }
+
+.cq-num-stepper { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--r-sm); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.cq-num-stepper.has-val { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-bg); }
+.cq-step-btn { width: 28px; height: 28px; border: none; background: transparent; color: var(--text2); font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .12s, color .12s; touch-action: manipulation; }
+.cq-step-btn:hover { background: var(--surface2); color: var(--text); }
+.cq-num-stepper .sinput { width: 42px; border: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; padding: 4px 2px; background: transparent; font-size: 12.5px; font-weight: 600; -moz-appearance: textfield; }
+.cq-num-stepper .sinput::-webkit-outer-spin-button,
+.cq-num-stepper .sinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* QB */
 .qbi { padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); margin-bottom: 6px; }
@@ -922,6 +1000,18 @@ body.dark .tb-badge { background: rgba(35,209,139,.1); border-color: rgba(35,209
           <span class="cq-step-line" aria-hidden="true"></span>
           <button type="button" class="cq-step-pill" data-step="4" onclick="cqGoStep(4)"><span class="cq-step-num">4</span>Review</button>
         </div>
+        <div class="cq-mob-stepper" id="cq-mob-stepper">
+          <div class="cq-mob-stepper-top">
+            <span class="cq-mob-step-label">Step <span id="cq-mob-step-num">1</span> of 4: <strong id="cq-mob-step-name">Setup</strong></span>
+            <div class="cq-mob-dots" role="tablist" aria-label="Steps">
+              <button type="button" class="cq-mob-dot active" data-step="1" onclick="cqGoStep(1)" aria-label="Step 1: Setup"></button>
+              <button type="button" class="cq-mob-dot" data-step="2" onclick="cqGoStep(2)" aria-label="Step 2: Content"></button>
+              <button type="button" class="cq-mob-dot" data-step="3" onclick="cqGoStep(3)" aria-label="Step 3: Rules &amp; Tools"></button>
+              <button type="button" class="cq-mob-dot" data-step="4" onclick="cqGoStep(4)" aria-label="Step 4: Review"></button>
+            </div>
+          </div>
+          <div class="cq-mob-progress"><div class="cq-mob-progress-fill" id="cq-mob-progress-fill"></div></div>
+        </div>
 
         <div class="cq-layout">
         <div class="cq-main">
@@ -1079,26 +1169,25 @@ body.dark .tb-badge { background: rgba(35,209,139,.1); border-color: rgba(35,209
           </div>
 
           <div class="card hidden" id="subj-card">
-            <div class="ct"><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>Question Type Filter</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="MCQ" checked onchange="onTypeChange()"><span>Multiple Choice</span></label>
-              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="TF"  checked onchange="onTypeChange()"><span>True / False</span></label>
-              <label class="type-chk-label"><input type="checkbox" class="type-chk" value="SHORT" checked onchange="onTypeChange()"><span>Short Answer</span></label>
+            <div class="cq-content-toolbar">
+              <div class="cq-type-pills">
+                <label class="type-chk-label"><input type="checkbox" class="type-chk" value="MCQ" checked onchange="onTypeChange()"><span>Multiple Choice</span></label>
+                <label class="type-chk-label"><input type="checkbox" class="type-chk" value="TF"  checked onchange="onTypeChange()"><span>True / False</span></label>
+                <label class="type-chk-label"><input type="checkbox" class="type-chk" value="SHORT" checked onchange="onTypeChange()"><span>Short Answer</span></label>
+              </div>
+              <div class="cq-toolbar-right">
+                <input type="search" class="cq-topic-search" id="cq-topic-search" placeholder="Topic Search..." oninput="filterTopicsBySearch(this.value)" aria-label="Search topics">
+                <span class="cq-toolbar-links" id="alloc-bulk-actions" style="display:none">
+                  <button type="button" class="cq-link-btn" onclick="setAllTopicCounts(0)">Clear All</button>
+                  <button type="button" class="cq-link-btn" onclick="setAllTopicCounts('suggested')">Reset</button>
+                </span>
+              </div>
             </div>
-            <div class="div" style="margin:0 0 12px"></div>
-            <div class="ct" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-              <span><span id="alloc-header-label">Question Allocation</span> <span id="type-hint" style="color:var(--warn);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px"></span></span>
-              <span id="alloc-bulk-actions" style="display:none;gap:6px">
-                <button type="button" class="btn btn-sm" onclick="setAllTopicCounts(0)">Clear All</button>
-                <button type="button" class="btn btn-sm" onclick="setAllTopicCounts('suggested')">Reset Suggested</button>
-              </span>
+            <div class="ct" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <span><span class="cq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><span id="alloc-header-label">Question Allocation</span> <span id="type-hint" style="color:var(--warn);font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px"></span></span>
+              <span style="font-size:12px;color:var(--text2)">Total: <strong id="tot-q" style="font-family:var(--mono);color:var(--text)">0</strong></span>
             </div>
             <div id="subj-list"><p style="color:var(--text2);font-size:13px;padding:12px 0">Select a week to see available questions.</p></div>
-            <div class="div"></div>
-            <div class="fx" style="justify-content:flex-end">
-              <span style="color:var(--text2);font-size:12px">Total questions:</span>
-              <strong id="tot-q" style="font-family:var(--mono);margin-left:5px">0</strong>
-            </div>
           </div>
 
           <div class="card hidden" id="passage-card">
@@ -1218,18 +1307,23 @@ body.dark .tb-badge { background: rgba(35,209,139,.1); border-color: rgba(35,209
           </div>
         </div>
 
-        <div class="cq-mobile-actions" id="cq-mobile-actions">
-          <button type="button" class="btn hidden" id="cq-mob-back-btn" onclick="cqPrevStep()">← Back</button>
-          <div style="display:flex;gap:7px;margin-left:auto;flex-wrap:wrap">
-            <button type="button" class="btn" onclick="resetCreate()">Reset</button>
-            <button type="button" class="btn" id="cq-mob-quick-create-btn" onclick="doCreate()">Create Quiz</button>
+        <div class="cq-mob-bar" id="cq-mob-bar">
+          <button type="button" class="cq-mob-sum-pill" id="cq-mob-sum-pill" onclick="toggleCqSummarySheet(true)">
+            <span id="cq-mob-sum-text">0 Qs · Standard</span> ▴
+          </button>
+          <div class="cq-mob-bar-right">
+            <button type="button" class="btn hidden" id="cq-mob-back-btn" onclick="cqPrevStep()" aria-label="Previous step">←</button>
             <button type="button" class="btn btn-p" id="cq-mob-next-btn" onclick="cqNextStep()">Next: Content →</button>
           </div>
         </div>
         </div>
 
+        <div class="cq-sheet-backdrop" id="cq-sheet-backdrop" onclick="toggleCqSummarySheet(false)"></div>
         <div class="cq-summary" id="cq-summary">
-          <div class="cq-summary-head">Quiz Summary</div>
+          <div class="cq-summary-head">
+            <span>Quiz Summary</span>
+            <button type="button" class="cq-sheet-close" onclick="toggleCqSummarySheet(false)" aria-label="Close summary">✕</button>
+          </div>
           <div class="cq-summary-row"><span>Title</span><strong id="sum-title">—</strong></div>
           <div class="cq-summary-row"><span>Code</span><strong id="sum-code">—</strong></div>
           <div class="cq-summary-row"><span>Class</span><strong id="sum-class">—</strong></div>
@@ -3183,6 +3277,7 @@ function updateTopicsBasicInfoVisibility(){
   if (el) el.classList.toggle('hidden', t !== 'adaptive');
 }
 var _cqStep = 1;
+var _CQ_STEP_NAMES = { 1: 'Setup', 2: 'Content', 3: 'Rules & Tools', 4: 'Review' };
 var _CQ_STEP_NEXT_LABELS = {
   1: 'Next: Content →',
   2: 'Next: Rules & Tools →',
@@ -3190,12 +3285,28 @@ var _CQ_STEP_NEXT_LABELS = {
   4: 'Create Quiz →'
 };
 
+function toggleCqSummarySheet(open) {
+  var sum = document.getElementById('cq-summary');
+  var bg  = document.getElementById('cq-sheet-backdrop');
+  var isOpen = typeof open === 'boolean' ? open : !(sum && sum.classList.contains('sheet-open'));
+  if (sum) sum.classList.toggle('sheet-open', isOpen);
+  if (bg)  bg.classList.toggle('open', isOpen);
+}
+
 function cqGoStep(step) {
   step = Math.max(1, Math.min(4, parseInt(step, 10) || 1));
   _cqStep = step;
+  toggleCqSummarySheet(false);
   document.querySelectorAll('#cq-stepper .cq-step-pill').forEach(function(btn) {
     btn.classList.toggle('active', parseInt(btn.getAttribute('data-step'), 10) === step);
   });
+  document.querySelectorAll('#cq-mob-stepper .cq-mob-dot').forEach(function(dot) {
+    dot.classList.toggle('active', parseInt(dot.getAttribute('data-step'), 10) === step);
+  });
+  setText('cq-mob-step-num', String(step));
+  setText('cq-mob-step-name', _CQ_STEP_NAMES[step] || '');
+  var fill = document.getElementById('cq-mob-progress-fill');
+  if (fill) fill.style.width = (step * 25) + '%';
   for (var i = 1; i <= 4; i++) {
     var panel = document.getElementById('cq-step-' + i);
     if (panel) panel.classList.toggle('active', i === step);
@@ -3209,10 +3320,8 @@ function cqGoStep(step) {
     var b = document.getElementById(id);
     if (b) b.classList.toggle('hidden', step === 1);
   });
-  ['cq-quick-create-btn', 'cq-mob-quick-create-btn'].forEach(function(id) {
-    var b = document.getElementById(id);
-    if (b) b.classList.toggle('hidden', step === 4);
-  });
+  var qBtn = document.getElementById('cq-quick-create-btn');
+  if (qBtn) qBtn.classList.toggle('hidden', step === 4);
   if (step === 2) updateContentEmptyState();
   var main = document.querySelector('.main');
   if (main) main.scrollTop = 0;
@@ -3564,6 +3673,20 @@ function renderSubjAlloc(subjs,wk,weekMode){
       +'<input type="number" class="sduration" data-subject="'+subjAttr+'" value="15" min="1" title="This subject\'s duration in minutes — only used with a per-subject timer" style="width:44px;margin-left:4px">'
       +'</span>';
   }
+  function diffPillsHtml(c){
+    return '<div class="ti-diffs">'
+      +'<span class="cq-diff-pill is-e">E '+(c.easy||0)+'</span>'
+      +'<span class="cq-diff-pill is-m">M '+(c.medium||0)+'</span>'
+      +'<span class="cq-diff-pill is-h">H '+(c.hard||0)+'</span>'
+      +'</div>';
+  }
+  function stepperHtml(inputHtml, val){
+    return '<div class="cq-num-stepper'+(val>0?' has-val':'')+'">'
+      +'<button type="button" class="cq-step-btn" onclick="stepNumInput(this,-1)" aria-label="Decrease">−</button>'
+      +inputHtml
+      +'<button type="button" class="cq-step-btn" onclick="stepNumInput(this,1)" aria-label="Increase">+</button>'
+      +'</div>';
+  }
   var bulkActions=document.getElementById('alloc-bulk-actions');
   if(isAdaptive){
     if(bulkActions) bulkActions.style.display='none';
@@ -3571,14 +3694,13 @@ function renderSubjAlloc(subjs,wk,weekMode){
       var subjectName=e[0], counts=e[1]||{available:0,easy:0,medium:0,hard:0};
       var available=counts.available||0;
       var subjAttr=subjectName.replace(/"/g,'&quot;');
-      var breakdown='E:'+(counts.easy||0)+' M:'+(counts.medium||0)+' H:'+(counts.hard||0);
       var ready=available>=perSubjectMin;
       var readyBadge=ready
         ? '<span style="color:var(--success)">&#10003; '+available+'/'+perSubjectMin+' needed</span>'
         : '<span style="color:var(--danger)">&#10007; only '+available+' — needs '+perSubjectMin+'</span>';
-      return '<div class="si"><div><div class="sn">'+esc(subjectName)+'</div><div class="sa">'+available+' available — '+weekLabel+typeLabel+' · '+breakdown+' · '+readyBadge+'</div></div>'
-        +'<label class="type-chk-label"><input type="checkbox" class="sadapt" data-subject="'+subjAttr+'" checked onchange="updateAdaptiveMax()"><span>Include</span></label>'
-        +(showOrderDuration?orderDurationHtml(subjAttr,i):'')+'</div>';
+      return '<div class="subj-group"><div class="subj-hdr" style="cursor:default"><div><div class="sn">'+esc(subjectName)+'</div><div class="sa">'+available+' available — '+weekLabel+typeLabel+' · '+readyBadge+'</div>'+diffPillsHtml(counts)+'</div>'
+        +'<div class="subj-hdr-right"><label class="type-chk-label"><input type="checkbox" class="sadapt" data-subject="'+subjAttr+'" checked onchange="updateAdaptiveMax()"><span>Include</span></label>'
+        +(showOrderDuration?orderDurationHtml(subjAttr,i):'')+'</div></div></div>';
     }).join('');
     setText('tot-q','varies per student (adaptive)');
     updateAdaptiveMax();
@@ -3587,17 +3709,14 @@ function renderSubjAlloc(subjs,wk,weekMode){
   if(bulkActions) bulkActions.style.display='inline-flex';
   // Non-adaptive: each subject defaults to Simple — one total count, which
   // createQuiz distributes randomly across whatever topics/difficulties are
-  // eligible (the original subject-only behaviour). "Allocate by topic
-  // instead" switches that one subject to Advanced — an exact count (+
-  // optional difficulty restriction) per topic, same as before. Mode is
-  // kept per-subject in _subjAllocMode so a re-render (week/type change)
-  // doesn't silently flip a teacher's choice back.
+  // eligible (the original subject-only behaviour). "By Topic" switches that
+  // one subject to Advanced — an exact count (+ optional difficulty restriction)
+  // per topic. Mode is kept per-subject in _subjAllocMode.
   document.getElementById('subj-list').innerHTML=Object.entries(subjs).map(function(e,i){
     var subjectName=e[0], counts=e[1]||{available:0,topics:{}};
     var available=counts.available||0;
     var subjAttr=subjectName.replace(/"/g,'&quot;');
     var subjJsEsc=subjAttr.replace(/'/g,"\\'");
-    var breakdown='E:'+(counts.easy||0)+' M:'+(counts.medium||0)+' H:'+(counts.hard||0);
     var topics=counts.topics||{};
     var topicNames=Object.keys(topics).sort();
     if(!_subjAllocMode[subjectName]) _subjAllocMode[subjectName]='simple';
@@ -3611,33 +3730,75 @@ function renderSubjAlloc(subjs,wk,weekMode){
       var diffOpts=['','easy','medium','hard'].map(function(d){
         return '<option value="'+d+'">'+_DIFF_LABEL[d]+'</option>';
       }).join('');
-      return '<div class="ti"><div><div class="tn">'+esc(topicName)+'</div><div class="ta">'+tAvail+' available · E:'+(tc.easy||0)+' M:'+(tc.medium||0)+' H:'+(tc.hard||0)+'</div></div>'
+      var inp='<input type="number" class="ttcount sinput" id="'+safeId+'" data-subject="'+subjAttr+'" data-topic="'+topicAttr+'" data-suggested="'+suggested+'" value="'+suggested+'" min="0" max="'+tAvail+'" onchange="updateTot()" aria-label="Number of questions from '+topicAttr+'">';
+      return '<div class="ti" data-topic-name="'+topicAttr.toLowerCase()+'"><div><div class="tn">'+esc(topicName)+'</div>'+diffPillsHtml(tc)+'</div>'
         +'<div class="ti-controls">'
         +'<select class="ttdiff tdiff" data-subject="'+subjAttr+'" data-topic="'+topicAttr+'" title="Restrict this topic to one difficulty (default: any)">'+diffOpts+'</select>'
-        +'<input type="number" class="ttcount sinput" id="'+safeId+'" data-subject="'+subjAttr+'" data-topic="'+topicAttr+'" data-suggested="'+suggested+'" value="'+suggested+'" min="0" max="'+tAvail+'" onchange="updateTot()" aria-label="Number of questions from '+topicAttr+'" style="width:52px">'
+        +stepperHtml(inp, suggested)
         +'</div></div>';
     }).join('');
-    var simpleRow='<div class="subj-simple-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0">'
-      +'<label style="font-size:12px;color:var(--text2)">Questions from this subject</label>'
-      +'<input type="number" class="ssimple-count sinput" data-subject="'+subjAttr+'" data-suggested="'+simpleSuggested+'" value="'+simpleSuggested+'" min="0" max="'+available+'" onchange="updateTot()" aria-label="Number of questions from '+subjAttr+'" style="width:60px">'
-      +'<span style="font-size:11.5px;color:var(--text3)">— picked at random across eligible topics</span>'
-      +'<button type="button" class="btn btn-sm" style="margin-left:auto" onclick="toggleSubjAllocMode(\''+subjJsEsc+'\')">🔧 Allocate by topic instead</button>'
+    var simpleInp='<input type="number" class="ssimple-count sinput" data-subject="'+subjAttr+'" data-suggested="'+simpleSuggested+'" value="'+simpleSuggested+'" min="0" max="'+available+'" onchange="updateTot()" aria-label="Number of questions from '+subjAttr+'">';
+    var simpleRow='<div class="subj-simple-row">'
+      +'<div class="subj-simple-info"><strong>Questions from '+esc(subjectName)+'</strong><span>Picked at random across eligible topics</span></div>'
+      +stepperHtml(simpleInp, simpleSuggested)
       +'</div>';
     var advancedWrap='<div class="subj-advanced-wrap">'
-      +'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px;flex-wrap:wrap">'
-      +'<span style="font-size:11px;color:var(--text2)">Allocating exact counts per topic</span>'
-      +'<span style="display:flex;gap:6px">'
-      +'<button type="button" class="btn btn-sm" onclick="setAllTopicCounts(0,\''+subjJsEsc+'\')">Clear</button>'
-      +'<button type="button" class="btn btn-sm" onclick="toggleSubjAllocMode(\''+subjJsEsc+'\')">↩ Back to simple</button>'
-      +'</span></div>'
-      +topicRows+'</div>';
-    return '<div class="subj-group" data-subject="'+subjAttr+'"><div class="subj-hdr"><div><div class="sn">'+esc(subjectName)+'</div><div class="sa">'+available+' available — '+weekLabel+typeLabel+' · '+breakdown+'</div></div>'
-      +(showOrderDuration?'<span style="display:flex;align-items:center;gap:8px">'+orderDurationHtml(subjAttr,i)+'</span>':'')+'</div>'
-      +'<div class="subj-simple-wrap" style="display:'+(isAdvanced?'none':'block')+'">'+simpleRow+'</div>'
-      +'<div class="subj-advanced-toggle-wrap" style="display:'+(isAdvanced?'block':'none')+'">'+advancedWrap+'</div>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;gap:8px;flex-wrap:wrap">'
+      +'<span style="font-size:11px;color:var(--text2)">Allocating exact counts per topic ('+topicNames.length+' topics)</span>'
+      +'<button type="button" class="cq-link-btn" onclick="setAllTopicCounts(0,\''+subjJsEsc+'\')">Clear '+esc(subjectName)+'</button>'
+      +'</div>'
+      +'<div class="ti-grid">'+topicRows+'</div></div>';
+    return '<div class="subj-group" data-subject="'+subjAttr+'">'
+      +'<div class="subj-hdr" onclick="toggleSubjAccordion(this)">'
+        +'<div class="subj-hdr-left">'
+          +'<span class="subj-chevron">▾</span>'
+          +'<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="sn">'+esc(subjectName)+'</span><span class="subj-sel-pill" data-subject="'+subjAttr+'">0 selected</span></div>'
+          +'<div class="sa">'+available.toLocaleString()+' available — '+weekLabel+typeLabel+'</div></div>'
+        +'</div>'
+        +'<div class="subj-hdr-right" onclick="event.stopPropagation()">'
+          +(showOrderDuration?orderDurationHtml(subjAttr,i):'')
+          +'<div class="subj-mode-switch" role="group" aria-label="Allocation mode">'
+            +'<button type="button" class="subj-mode-btn'+(!isAdvanced?' active':'')+'" data-mode="simple" onclick="setSubjAllocMode(\''+subjJsEsc+'\',\'simple\')">Simple</button>'
+            +'<button type="button" class="subj-mode-btn'+(isAdvanced?' active':'')+'" data-mode="advanced" onclick="setSubjAllocMode(\''+subjJsEsc+'\',\'advanced\')">By Topic</button>'
+          +'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="subj-body">'
+        +'<div class="subj-simple-wrap" style="display:'+(isAdvanced?'none':'block')+'">'+simpleRow+'</div>'
+        +'<div class="subj-advanced-toggle-wrap" style="display:'+(isAdvanced?'block':'none')+'">'+advancedWrap+'</div>'
+      +'</div>'
       +'</div>';
   }).join('');
   updateTot();
+  var qSearch=document.getElementById('cq-topic-search');
+  if(qSearch && qSearch.value) filterTopicsBySearch(qSearch.value);
+}
+function toggleSubjAccordion(hdrEl){
+  var grp=hdrEl&&hdrEl.closest('.subj-group');
+  if(grp) grp.classList.toggle('collapsed');
+}
+function setSubjAllocMode(subject, mode){
+  if(_subjAllocMode[subject]===mode) return;
+  toggleSubjAllocMode(subject);
+}
+function stepNumInput(btn, delta){
+  var wrap=btn&&btn.closest('.cq-num-stepper');
+  var inp=wrap&&wrap.querySelector('input[type="number"]');
+  if(!inp) return;
+  var min=inp.min!==''?parseInt(inp.min,10):0;
+  var max=inp.max!==''?parseInt(inp.max,10):999999;
+  var cur=parseInt(inp.value,10)||0;
+  var next=Math.max(min, Math.min(max, cur + delta));
+  inp.value=next;
+  if(wrap) wrap.classList.toggle('has-val', next>0);
+  updateTot();
+}
+function filterTopicsBySearch(query){
+  var q=(query||'').trim().toLowerCase();
+  document.querySelectorAll('#subj-list .ti').forEach(function(card){
+    var name=card.getAttribute('data-topic-name')||'';
+    card.classList.toggle('ti-hidden', !!q && name.indexOf(q)===-1);
+  });
 }
 // Per-subject allocation mode ('simple' = one random-distributed total,
 // 'advanced' = exact count per topic) — defaults to simple, persisted
@@ -3653,6 +3814,10 @@ function toggleSubjAllocMode(subject){
   var advWrap=group.querySelector('.subj-advanced-toggle-wrap');
   if(simpleWrap) simpleWrap.style.display=isAdvanced?'none':'block';
   if(advWrap) advWrap.style.display=isAdvanced?'block':'none';
+  group.querySelectorAll('.subj-mode-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-mode')===(isAdvanced?'advanced':'simple'));
+  });
+  group.classList.remove('collapsed');
   updateTot();
 }
 // mode: 0 clears every (or one subject's) topic count to 0; 'suggested'
@@ -3704,12 +3869,21 @@ function getPerSubjectDuration(){ var m={}; document.querySelectorAll('.sduratio
 // one of them is actually live per subject at a time (the other's hidden
 // and must not be double-counted or counted while inactive).
 function updateTot(){
-  var t=0;
+  var t=0, subjTotals={};
   document.querySelectorAll('.ssimple-count').forEach(function(el){
-    if(_subjAllocMode[el.getAttribute('data-subject')]!=='advanced') t+=parseInt(el.value)||0;
+    var s=el.getAttribute('data-subject'), v=parseInt(el.value)||0;
+    var wrap=el.closest('.cq-num-stepper'); if(wrap) wrap.classList.toggle('has-val', v>0);
+    if(_subjAllocMode[s]!=='advanced'){ t+=v; subjTotals[s]=(subjTotals[s]||0)+v; }
   });
   document.querySelectorAll('.ttcount').forEach(function(el){
-    if(_subjAllocMode[el.getAttribute('data-subject')]==='advanced') t+=parseInt(el.value)||0;
+    var s=el.getAttribute('data-subject'), v=parseInt(el.value)||0;
+    var wrap=el.closest('.cq-num-stepper'); if(wrap) wrap.classList.toggle('has-val', v>0);
+    if(_subjAllocMode[s]==='advanced'){ t+=v; subjTotals[s]=(subjTotals[s]||0)+v; }
+  });
+  document.querySelectorAll('.subj-sel-pill').forEach(function(pill){
+    var s=pill.getAttribute('data-subject'), n=subjTotals[s]||0;
+    pill.textContent=n+' selected';
+    pill.classList.toggle('is-zero', n===0);
   });
   setText('tot-q',t); updateQuizSummary();
 }
@@ -3724,9 +3898,17 @@ function updateQuizSummary(){
   setText('sum-code', (v('c-code')||'—').toUpperCase());
   var clSel=g('c-class'); setText('sum-class', clSel&&clSel.value?clSel.value:'—');
   var qt=v('c-quiz-type')||'standard';
-  setText('sum-type', qt==='jamb'?'Subject-Sectioned':qt==='adaptive'?'Adaptive':'Standard');
-  if(qt==='adaptive'){ setText('sum-count', 'max '+(t('ad-max-display')||'—')+' pts'); }
-  else { setText('sum-count', (t('tot-q')||'0')+' questions'); }
+  var typeLbl=qt==='jamb'?'Subject-Sectioned':qt==='adaptive'?'Adaptive':'Standard';
+  setText('sum-type', typeLbl);
+  if(qt==='adaptive'){
+    var maxPts=t('ad-max-display')||'—';
+    setText('sum-count', 'max '+maxPts+' pts');
+    setText('cq-mob-sum-text', 'max '+maxPts+' pts · '+typeLbl);
+  } else {
+    var qCount=t('tot-q')||'0';
+    setText('sum-count', qCount+' questions');
+    setText('cq-mob-sum-text', qCount+' Qs · '+typeLbl);
+  }
   var fmt=function(val){ if(!val) return '—'; var d=new Date(val); return isNaN(d.getTime())?'—':d.toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'}); };
   setText('sum-start', fmt(v('c-start')));
   setText('sum-end', fmt(v('c-end')));
@@ -3933,6 +4115,8 @@ function resetCreate(){
   document.querySelectorAll('#cq-source-pills .cq-seg-pill').forEach(function(p){
     p.classList.toggle('active', p.getAttribute('data-source')==='school');
   });
+  var qSearch=document.getElementById('cq-topic-search'); if(qSearch) qSearch.value='';
+  toggleCqSummarySheet(false);
   updateContentEmptyState();
   cqGoStep(1);
   updateQuizSummary();
